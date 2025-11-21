@@ -44,8 +44,6 @@ application:
   refresh:
     default-interval-minutes: ${DEFAULT_REFRESH_INTERVAL_MINUTES:15}
     cooldown-seconds: ${MANUAL_REFRESH_COOLDOWN_SECONDS:30}
-  security:
-    encryption-key: ${ENCRYPTION_KEY:}
 
 springdoc:
   api-docs:

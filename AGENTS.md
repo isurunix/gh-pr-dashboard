@@ -2,11 +2,11 @@
 
 ## Project overview
 
-GitHub PR Dashboard - A dockerized single-user web application for managing GitHub pull request reviews locally with customizable kanban boards.
+GitHub PR Dashboard - A dockerized single-user web application for managing GitHub pull request reviews locally with customizable kanban boards. Frontend calls GitHub API directly with PAT stored in browser. Backend manages board configurations in SQLite.
 
 **Tech Stack:**
-- Backend: Java 21, Spring Boot 3.2+, SQLite
-- Frontend: React 18+, TypeScript 5+, Vite
+- Backend: Java 21, Spring Boot 3.2+, SQLite (board management only)
+- Frontend: React 18+, TypeScript 5+, Vite (GitHub API integration)
 - Package: `com.isurunix.ghdashboard`
 
 ## Setup commands
@@ -25,8 +25,7 @@ npm run dev                  # Start dev server on :5173
 
 # Environment setup
 cp .env.example .env
-# Set ENCRYPTION_KEY: openssl rand -base64 32
-# Set GITHUB_PAT (optional for development)
+# Configure ports and refresh intervals as needed
 
 # Docker (production)
 docker-compose up --build    # Start all services
@@ -101,11 +100,11 @@ Use Conventional Commits:
 
 **Examples:**
 ```
-feat(auth): implement PAT encryption service
+feat(boards): implement board filtering service
 
-- Add EncryptionUtil with AES-256 encryption
-- Implement encryptToken and decryptToken methods
-- Add unit tests for encryption/decryption
+- Add BoardFilterService with filter matching logic
+- Implement PR filtering by status, author, labels
+- Add unit tests for filter matching
 ```
 
 ```
@@ -145,11 +144,6 @@ fix(api): handle null response from GitHub API
 ## API endpoints
 
 ```
-# Authentication
-POST   /api/auth/setup
-GET    /api/auth/validate
-DELETE /api/auth/logout
-
 # Repositories
 GET    /api/repositories
 PATCH  /api/repositories/{id}
