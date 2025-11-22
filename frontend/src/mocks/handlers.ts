@@ -163,8 +163,7 @@ export const backendHandlers = [
   }),
 
   // Add pull request to board
-  http.post(`${BACKEND_API_URL}/boards/:id/pull-requests`, async ({ params, request }) => {
-    const body = await request.json();
+  http.post(`${BACKEND_API_URL}/boards/:id/pull-requests`, async ({ params }) => {
     return HttpResponse.json(
       {
         boardId: parseInt(params.id as string),
@@ -227,7 +226,7 @@ export const backendHandlers = [
   }),
 
   // Import boards
-  http.post(`${BACKEND_API_URL}/import/boards`, async ({ request }) => {
+  http.post(`${BACKEND_API_URL}/import/boards`, async () => {
     return HttpResponse.json({
       importedBoards: 2,
       importedPullRequests: 10,
@@ -237,7 +236,7 @@ export const backendHandlers = [
   }),
 
   // Validate import
-  http.post(`${BACKEND_API_URL}/import/validate`, async ({ request }) => {
+  http.post(`${BACKEND_API_URL}/import/validate`, async () => {
     return HttpResponse.json({
       valid: true,
       boardsCount: 2,

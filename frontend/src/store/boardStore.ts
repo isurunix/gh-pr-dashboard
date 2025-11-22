@@ -23,7 +23,7 @@ interface BoardState {
   updateBoard: (id: number, data: UpdateBoardRequest) => Promise<Board>;
   deleteBoard: (id: number) => Promise<void>;
   
-  fetchBoardPRs: (boardId: number, status?: BoardStatus) => Promise<void>;
+  fetchBoardPRs: (boardId: number, status?: BoardStatus) => Promise<BoardPullRequest[]>;
   addPRToBoard: (boardId: number, data: AddPRRequest) => Promise<BoardPullRequest>;
   removePRFromBoard: (boardId: number, repository: string, prNumber: number) => Promise<void>;
   updatePRStatus: (
@@ -32,12 +32,13 @@ interface BoardState {
     prNumber: number,
     status: BoardStatus
   ) => Promise<BoardPullRequest>;
+  updatePRStatusById: (boardId: number, prId: number, status: BoardStatus) => Promise<BoardPullRequest>;
   
   clearError: () => void;
   clearCurrentBoard: () => void;
 }
 
-export const useBoardStore = create<BoardState>((set) => ({
+export const useBoardStore = create<BoardState>((set, get) => ({
   boards: [],
   currentBoard: null,
   boardPRs: new Map(),
@@ -139,11 +140,13 @@ export const useBoardStore = create<BoardState>((set) => ({
         newBoardPRs.set(boardId, prs);
         return { boardPRs: newBoardPRs, isLoading: false };
       });
+      return prs;
     } catch (error) {
       set({
         error: error instanceof Error ? error.message : 'Failed to fetch board data',
         isLoading: false,
       });
+      throw error;
     }
   },
 
@@ -219,6 +222,16 @@ export const useBoardStore = create<BoardState>((set) => ({
       });
       throw error;
     }
+  },
+
+  updatePRStatusById: async (boardId: number, prId: number, status: BoardStatus) => {
+    // Find the PR by ID to get repository and prNumber
+    const currentPRs = get().boardPRs.get(boardId) || [];
+    const pr = currentPRs.find((p: BoardPullRequest) => p.id === prId);
+    if (!pr) {
+      throw new Error('PR not found');
+    }
+    return get().updatePRStatus(boardId, pr.repository, pr.prNumber, status);
   },
 
   clearError: () => {

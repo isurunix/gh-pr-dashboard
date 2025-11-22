@@ -98,23 +98,23 @@ describe('apiService', () => {
       expect(mockGet).toHaveBeenCalledWith('/boards/1/pull-requests', { params: {} });
     });
 
-    it('should add pull request to board', async () => {
-      const request = {
+  it('should add pull request to board', async () => {
+    const request = {
         repository: 'owner/repo',
         prNumber: 1,
-        boardStatus: 'TODO',
-      };
-      const response = { id: 1, ...request, boardId: 1 };
+        boardStatus: 'TODO' as const,
+    };
+    const response = { id: 1, ...request, boardId: 1, displayOrder: 0, addedAt: '2024-01-01' };
 
-      mockPost.mockResolvedValue({ data: response });
+    mockPost.mockResolvedValue({ data: response });
 
-      const result = await apiService.addPullRequestToBoard(1, request);
+    const result = await apiService.addPullRequestToBoard(1, request);
 
-      expect(result).toEqual(response);
-      expect(mockPost).toHaveBeenCalledWith('/boards/1/pull-requests', request);
-    });
+    expect(result).toEqual(response);
+    expect(mockPost).toHaveBeenCalledWith('/boards/1/pull-requests', request);
+  });
 
-    it('should remove pull request from board', async () => {
+  it('should remove pull request from board', async () => {
       mockDelete.mockResolvedValue({});
 
       await apiService.removePullRequestFromBoard(1, 'owner/repo', 123);

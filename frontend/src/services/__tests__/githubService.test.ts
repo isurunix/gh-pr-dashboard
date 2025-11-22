@@ -184,8 +184,9 @@ describe('GitHubService', () => {
       await githubService.getCurrentUser();
       const rateLimit = githubService.getRateLimitInfo();
       
-      expect(rateLimit.limit).toBe(5000);
-      expect(rateLimit.remaining).toBe(4999);
+      expect(rateLimit).not.toBeNull();
+      expect(rateLimit?.limit).toBe(5000);
+      expect(rateLimit?.remaining).toBe(4999);
     });
   });
 });
