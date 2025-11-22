@@ -115,19 +115,26 @@ A dockerized single-user web application for managing GitHub PR reviews locally.
 
 ---
 
-### **Phase 5: Frontend - GitHub Integration (Week 3-4)**
+### **Phase 5: Frontend - GitHub Integration (Week 3-4)** ✅ COMPLETED
 
-**Frontend: GitHub API Client**
-- [ ] Create `AuthContext` for PAT management (store in localStorage)
-- [ ] Create `GitHubAuthSetup` component (PAT input form)
-- [ ] Implement `githubService.ts` with methods: getCurrentUser, getRepository, getPullRequest, searchPullRequests, listUserPullRequests
-- [ ] Add rate limit handling (parse X-RateLimit headers)
-- [ ] Add error handling for 401, 403, 404 responses
-- [ ] Create hooks: `useGitHubAuth`, `useGitHubPRs`, `useGitHubSearch`
-- [ ] Write tests for GitHub service with MSW mocking GitHub API
-- [ ] Create MSW handlers for GitHub API endpoints
+**Frontend: GitHub API Client** ✅
+- [x] Create authStore for PAT management (Zustand with localStorage persistence)
+- [x] Create Login component (PAT input form)
+- [x] Implement `githubService.ts` with methods: getCurrentUser, getRepository, getPullRequest, searchPullRequests, listUserPullRequests, searchRepositories
+- [x] Add rate limit handling (parse X-RateLimit headers)
+- [x] Add error handling for 401, 403, 404 responses with GitHubAPIError class
+- [x] Create hooks: `useGitHubUser`, `useGitHubPullRequest`
+- [x] Create TypeScript types for GitHub API and Backend DTOs
+- [x] Set up React Query with QueryClientProvider
+- [x] Create apiService for all backend endpoints (boards, dashboard, export/import)
+- [x] Create hooks: `useBoards`, `useDashboard` with React Query
+- [x] Implement boardStore and dashboardStore (Zustand)
+- [x] Add Layout and AuthGuard components with React Router
+- [x] Fix all TypeScript lint errors
+- [ ] Write tests for GitHub service with MSW mocking GitHub API _(deferred to Phase 8)_
+- [ ] Create MSW handlers for GitHub API endpoints _(deferred to Phase 8)_
 
-**Frontend: PR Discovery & Filtering**
+**Frontend: PR Discovery & Filtering** _(moved to Phase 6)_
 - [ ] Create `PRSearch` component (search by repo, base branch, labels, author)
 - [ ] Implement client-side filtering logic
 - [ ] Create `PRList` component to display search results
