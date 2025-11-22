@@ -2,6 +2,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { apiService } from '../services/apiService';
 import { useAuthStore } from '../store/authStore';
+import { ImportModal } from '../components/settings/ImportModal';
 
 export default function Settings() {
   const { token, setToken, clearToken } = useAuthStore();
@@ -181,23 +182,8 @@ export default function Settings() {
         </div>
       </div>
 
-      {/* Import Modal will be added later */}
-      {showImportModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
-            <h3 className="text-lg font-semibold mb-4">Import Boards</h3>
-            <p className="text-sm text-gray-600 mb-4">
-              Import functionality will be available soon with the ImportModal component.
-            </p>
-            <button
-              onClick={() => setShowImportModal(false)}
-              className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
+      {/* Import Modal */}
+      <ImportModal isOpen={showImportModal} onClose={() => setShowImportModal(false)} />
     </div>
   );
 }

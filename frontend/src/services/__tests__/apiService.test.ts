@@ -204,9 +204,10 @@ describe('apiService', () => {
     });
 
     it('should import boards', async () => {
-      const importData = {
+      const exportData = {
+        exportVersion: '1.0',
+        exportedAt: '2024-01-01T00:00:00Z',
         boards: [],
-        overwriteExisting: false,
       };
       const mockResult = {
         totalBoards: 2,
@@ -219,16 +220,20 @@ describe('apiService', () => {
 
       mockPost.mockResolvedValue({ data: mockResult });
 
-      const result = await apiService.importBoards(importData);
+      const result = await apiService.importBoards(exportData, false);
 
       expect(result).toEqual(mockResult);
-      expect(mockPost).toHaveBeenCalledWith('/import/boards', importData);
+      expect(mockPost).toHaveBeenCalledWith('/import/boards', {
+        boards: [],
+        overwriteExisting: false,
+      });
     });
 
     it('should validate import data', async () => {
-      const importData = {
+      const exportData = {
+        exportVersion: '1.0',
+        exportedAt: '2024-01-01T00:00:00Z',
         boards: [],
-        overwriteExisting: false,
       };
       const mockValidation = {
         totalBoards: 2,
@@ -241,10 +246,13 @@ describe('apiService', () => {
 
       mockPost.mockResolvedValue({ data: mockValidation });
 
-      const validation = await apiService.validateImport(importData);
+      const validation = await apiService.validateImport(exportData);
 
-      expect(validation).toEqual(mockValidation);
-      expect(mockPost).toHaveBeenCalledWith('/import/boards/validate', importData);
+      expect(validation).toEqual(exportData);
+      expect(mockPost).toHaveBeenCalledWith('/import/boards/validate', {
+        boards: [],
+        overwriteExisting: false,
+      });
     });
   });
 

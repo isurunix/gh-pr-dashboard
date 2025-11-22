@@ -112,14 +112,23 @@ class APIService {
     return response.data;
   }
 
-  async importBoards(data: ImportRequest): Promise<ImportResult> {
-    const response = await this.client.post<ImportResult>('/import/boards', data);
+  async importBoards(data: ExportData, overwriteExisting: boolean): Promise<ImportResult> {
+    const request: ImportRequest = {
+      boards: data.boards,
+      overwriteExisting,
+    };
+    const response = await this.client.post<ImportResult>('/import/boards', request);
     return response.data;
   }
 
-  async validateImport(data: ImportRequest): Promise<ImportResult> {
-    const response = await this.client.post<ImportResult>('/import/boards/validate', data);
-    return response.data;
+  async validateImport(data: ExportData): Promise<ExportData> {
+    const request: ImportRequest = {
+      boards: data.boards,
+      overwriteExisting: false,
+    };
+    await this.client.post<ImportResult>('/import/boards/validate', request);
+    // For validation, just return the original data if successful
+    return data;
   }
 }
 
