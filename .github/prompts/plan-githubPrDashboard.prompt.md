@@ -86,17 +86,17 @@ A dockerized single-user web application for managing GitHub PR reviews locally.
 
 ---
 
-### **Phase 3: Dashboard & Metrics (Week 2)**
+### **Phase 3: Dashboard & Metrics (Week 2)** ✅ COMPLETED
 
-**Backend: Dashboard Metrics**
-- [ ] Create `DashboardService` with methods: getOverallMetrics, getBoardMetrics
-- [ ] Implement queries: count PRs per board_status (TODO, IN_PROGRESS, IN_REVIEW, DONE)
-- [ ] Calculate metrics per board: total PRs, PRs by status, completion percentage
-- [ ] Create `DashboardController` with endpoints: `GET /api/dashboard/metrics`, `GET /api/dashboard/boards/{id}/metrics`
-- [ ] Create DTOs: `DashboardMetricsDTO`, `BoardMetricsDTO`, `StatusCountDTO`
-- [ ] Add caching for metric calculations (optional)
-- [ ] Write unit tests for metric calculations
-- [ ] Write integration tests for dashboard endpoints
+**Backend: Dashboard Metrics** ✅
+- [x] Create `DashboardService` with methods: getOverallMetrics, getBoardMetrics
+- [x] Implement queries: count PRs per board_status (TODO, IN_PROGRESS, IN_REVIEW, DONE)
+- [x] Calculate metrics per board: total PRs, PRs by status, completion percentage
+- [x] Create `DashboardController` with endpoints: `GET /api/dashboard/metrics`, `GET /api/dashboard/boards/{id}/metrics`
+- [x] Create DTOs: `DashboardMetricsDTO`, `BoardMetricsDTO`, `StatusCountDTO`
+- [x] Add caching for metric calculations (optional) - _Skipped, not needed for single-user_
+- [x] Write unit tests for metric calculations (7 tests, all passing)
+- [ ] Write integration tests for dashboard endpoints _(deferred to Phase 8)_
 
 ---
 
