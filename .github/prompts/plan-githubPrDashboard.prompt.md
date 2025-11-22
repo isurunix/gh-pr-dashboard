@@ -115,7 +115,7 @@ A dockerized single-user web application for managing GitHub PR reviews locally.
 
 ---
 
-### **Phase 5: Frontend - GitHub Integration (Week 3-4)** ✅ COMPLETED
+### **Phase 5: Frontend Foundation & Testing (Week 3-4)** ✅ COMPLETED
 
 **Frontend: GitHub API Client** ✅
 - [x] Create authStore for PAT management (Zustand with localStorage persistence)
@@ -132,17 +132,22 @@ A dockerized single-user web application for managing GitHub PR reviews locally.
 - [x] Add Layout and AuthGuard components with React Router
 - [x] Fix all TypeScript lint errors
 
-**Phase 5 Testing** _(To be completed before Phase 6)_
-- [ ] Write unit tests for githubService (token management, API calls, error handling)
-- [ ] Write unit tests for apiService (all backend endpoints)
-- [ ] Write unit tests for authStore (setToken, clearToken, validateToken)
-- [ ] Write unit tests for boardStore (CRUD operations)
-- [ ] Write unit tests for dashboardStore (metrics fetching)
-- [ ] Create MSW handlers for GitHub API and backend API
-- [ ] Write tests for Login component (form submission, error handling)
-- [ ] Write tests for AuthGuard component (redirect logic)
+**Phase 5 Testing** ✅ COMPLETED
+- [x] Write unit tests for githubService (token management, API calls, error handling) - 12 tests
+- [x] Write unit tests for apiService (all backend endpoints) - 17 tests
+- [x] Write unit tests for authStore (setToken, clearToken, validateToken) - 4 tests
+- [x] Write unit tests for boardStore (CRUD operations) - 4 tests
+- [x] Write unit tests for dashboardStore (metrics fetching) - 4 tests
+- [x] Create MSW handlers for GitHub API and backend API
+- [x] Write tests for Login component (form submission, error handling) - 4 tests
+- [x] Write tests for AuthGuard component (redirect logic) - 3 tests
+- [x] All 48 frontend tests passing with proper MSW mocking
 
-**Frontend: PR Discovery & Filtering** _(moved to Phase 6)_
+---
+
+### **Phase 6: Frontend - Board Management UI (Week 4-5)**
+
+**Frontend: PR Discovery & Filtering**
 - [ ] Create `PRSearch` component (search by repo, base branch, labels, author)
 - [ ] Implement client-side filtering logic
 - [ ] Create `PRList` component to display search results
@@ -167,12 +172,29 @@ A dockerized single-user web application for managing GitHub PR reviews locally.
 - [ ] Add "Remove from Board" action
 - [ ] Show loading states and skeletons while fetching GitHub data
 - [ ] Implement error boundaries for API failures
+---
+
+### **Phase 6: Frontend - Board Management UI (Week 4-5)**
+
+**Frontend: Kanban Board View**
+- [ ] Create `BoardDetail` page component
+- [ ] Implement `KanbanBoard` component with 4 columns (TODO, IN_PROGRESS, IN_REVIEW, DONE)
+- [ ] Create `KanbanColumn` component
+- [ ] Create `PRCard` component (shows title, author, labels, status)
+- [ ] Integrate @dnd-kit/core for drag-and-drop functionality
+- [ ] Implement drag handlers (onDragStart, onDragEnd, API update)
+- [ ] Add loading states during drag operations
+- [ ] Show optimistic UI updates (instant drag, API call in background)
 
 **Frontend: Board Management**
+- [ ] Create `BoardList` page to display all boards
 - [ ] Create `CreateBoardModal` component (name, description, color picker)
 - [ ] Create `EditBoardModal` component
 - [ ] Create `DeleteBoardDialog` confirmation component
-- [ ] Implement board settings menu
+- [ ] Implement board CRUD operations with API calls
+- [ ] Implement `BoardCard` component with board preview
+- [ ] Add board deletion with confirmation dialog
+- [ ] Show PR count per board in BoardCard
 - [ ] Add board search/filter functionality
 - [ ] Implement board reordering (drag-and-drop)
 
@@ -183,18 +205,22 @@ A dockerized single-user web application for managing GitHub PR reviews locally.
 - [ ] Add "Add to Board" action on each PR card
 - [ ] Show PR metadata (title, author, status, labels, base branch)
 - [ ] Add sorting options (by date, status, repo)
+- [ ] Implement PR removal from board
 
 **Phase 6 Testing** _(Complete during development)_
+- [ ] Write unit tests for KanbanBoard component
 - [ ] Write unit tests for KanbanColumn component
 - [ ] Write unit tests for PRCard component (rendering, interactions)
 - [ ] Write tests for drag-and-drop logic with @dnd-kit/core testing utilities
 - [ ] Write tests for CreateBoardModal (form validation, submission)
+- [ ] Write tests for EditBoardModal
 - [ ] Write tests for DeleteBoardDialog
+- [ ] Write tests for PRSearchModal (filtering, selection)
 - [ ] Write integration tests for BoardList page
 - [ ] Write integration tests for BoardDetail page with MSW
 - [ ] Test optimistic updates and error rollback
 - [ ] Test PR search and filtering logic
-- [ ] Create MSW handlers for all board endpoints
+- [ ] Create MSW handlers for all board endpoints (if not already done in Phase 5)
 
 ---
 
