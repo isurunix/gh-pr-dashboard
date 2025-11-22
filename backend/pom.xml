@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.isurunix.gh-dashbboard</groupId>
+    <groupId>com.isurunix.ghdashbboard</groupId>
     <artifactId>backend</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <name>GitHub PR Dashboard Backend</name>
