@@ -1,10 +1,11 @@
+import { PencilIcon, PlusIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useNavigate, useParams } from 'react-router-dom';
 import { useState } from 'react';
-import { PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
-import { KanbanBoard } from '../components/kanban/KanbanBoard';
-import { EditBoardModal } from '../components/boards/EditBoardModal';
+import { useNavigate, useParams } from 'react-router-dom';
+import { AddPRModal } from '../components/boards/AddPRModal';
 import { DeleteBoardDialog } from '../components/boards/DeleteBoardDialog';
+import { EditBoardModal } from '../components/boards/EditBoardModal';
+import { KanbanBoard } from '../components/kanban/KanbanBoard';
 import { useBoardStore } from '../store/boardStore';
 import type { BoardPullRequest } from '../types';
 import { BoardStatus } from '../types';
@@ -15,6 +16,7 @@ export default function BoardDetail() {
   const queryClient = useQueryClient();
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [showAddPRModal, setShowAddPRModal] = useState(false);
   const { fetchBoard, fetchBoardPRs, updatePRStatusById } = useBoardStore();
 
   const boardId = parseInt(id || '0');
@@ -134,6 +136,14 @@ export default function BoardDetail() {
             {pullRequests.length} {pullRequests.length === 1 ? 'PR' : 'PRs'}
           </span>
           <button
+            onClick={() => setShowAddPRModal(true)}
+            className="px-3 py-2 text-sm font-medium text-white bg-blue-600 border border-blue-600 rounded-lg hover:bg-blue-700 flex items-center gap-2"
+            aria-label="Add PR"
+          >
+            <PlusIcon className="w-4 h-4" />
+            Add PR
+          </button>
+          <button
             onClick={() => setShowEditModal(true)}
             className="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
             aria-label="Edit board"
@@ -172,6 +182,11 @@ export default function BoardDetail() {
         isOpen={showDeleteDialog}
         onClose={() => setShowDeleteDialog(false)}
         board={board}
+      />
+      <AddPRModal
+        isOpen={showAddPRModal}
+        onClose={() => setShowAddPRModal(false)}
+        boardId={boardId}
       />
     </div>
   );

@@ -1,9 +1,9 @@
-import { useNavigate } from 'react-router-dom';
 import { PlusIcon } from '@heroicons/react/24/outline';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { CreateBoardModal } from '../components/boards/CreateBoardModal';
 import { useBoards } from '../hooks/useBoards';
 import type { Board } from '../types';
-import { useState } from 'react';
-import { CreateBoardModal } from '../components/boards/CreateBoardModal';
 
 export default function BoardList() {
   const navigate = useNavigate();
