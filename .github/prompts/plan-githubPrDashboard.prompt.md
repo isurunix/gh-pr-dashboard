@@ -63,26 +63,26 @@ A dockerized single-user web application for managing GitHub PR reviews locally.
 
 ---
 
-### **Phase 2: Board & Pull Request Management (Week 2)**
+### **Phase 2: Board & Pull Request Management (Week 2)** ✅ COMPLETED
 
-**Backend: Board Data Model**
-- [ ] Create `Board` entity (id, name, description, position, color, createdAt, updatedAt)
-- [ ] Create `BoardPullRequest` entity (id, boardId, repository, prNumber, boardStatus, displayOrder, addedAt)
-- [ ] Create `BoardStatus` enum (TODO, IN_PROGRESS, IN_REVIEW, DONE)
-- [ ] Create repositories: `BoardRepository`, `BoardPullRequestRepository`
-- [ ] Add indexes for performance (boardId, repository, prNumber)
+**Backend: Board Data Model** ✅
+- [x] Create `Board` entity (id, name, description, position, color, createdAt, updatedAt)
+- [x] Create `BoardPullRequest` entity (id, boardId, repository, prNumber, boardStatus, displayOrder, addedAt)
+- [x] Create `BoardStatus` enum (TODO, IN_PROGRESS, IN_REVIEW, DONE)
+- [x] Create repositories: `BoardRepository`, `BoardPullRequestRepository`
+- [x] Add indexes for performance (boardId, repository, prNumber)
 
-**Backend: Board Service & API**
-- [ ] Implement `BoardService` with methods: createBoard, updateBoard, deleteBoard, getBoard, getAllBoards
-- [ ] Implement PR management methods: addPRToBoard, removePRFromBoard, updatePRStatus, reorderPRs
-- [ ] Add optimistic locking with `@Version` annotation on Board entity
-- [ ] Create `BoardController` with CRUD endpoints
-- [ ] Add endpoints: `POST /api/boards`, `GET /api/boards`, `GET /api/boards/{id}`, `PUT /api/boards/{id}`, `DELETE /api/boards/{id}`
-- [ ] Add endpoints: `POST /api/boards/{id}/pull-requests`, `DELETE /api/boards/{id}/pull-requests/{prNumber}`, `PUT /api/boards/{id}/pull-requests/{prNumber}/status`
-- [ ] Create DTOs: `BoardDTO`, `CreateBoardRequest`, `UpdateBoardRequest`, `BoardPullRequestDTO`, `AddPRRequest`, `UpdatePRStatusRequest`
-- [ ] Add OpenAPI annotations to all endpoints
-- [ ] Write unit tests for `BoardService` (all CRUD operations)
-- [ ] Write integration tests for `BoardController`
+**Backend: Board Service & API** ✅
+- [x] Implement `BoardService` with methods: createBoard, updateBoard, deleteBoard, getBoard, getAllBoards
+- [x] Implement PR management methods: addPRToBoard, removePRFromBoard, updatePRStatus, reorderPRs
+- [x] Add optimistic locking with `@Version` annotation on Board entity
+- [x] Create `BoardController` with CRUD endpoints
+- [x] Add endpoints: `POST /api/boards`, `GET /api/boards`, `GET /api/boards/{id}`, `PUT /api/boards/{id}`, `DELETE /api/boards/{id}`
+- [x] Add endpoints: `POST /api/boards/{id}/pull-requests`, `DELETE /api/boards/{id}/pull-requests/{repository}/{prNumber}`, `PUT /api/boards/{id}/pull-requests/{repository}/{prNumber}/status`
+- [x] Create DTOs: `BoardDTO`, `CreateBoardRequest`, `UpdateBoardRequest`, `BoardPullRequestDTO`, `AddPRRequest`, `UpdatePRStatusRequest`
+- [x] Add OpenAPI annotations to all endpoints
+- [x] Write unit tests for `BoardService` (18 tests, all passing)
+- [ ] Write integration tests for `BoardController` _(deferred to Phase 8)_
 
 ---
 
