@@ -5,7 +5,7 @@ import Layout from './components/Layout';
 import AuthGuard from './components/AuthGuard';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
-import Boards from './pages/Boards';
+import BoardList from './pages/BoardList';
 import BoardDetail from './pages/BoardDetail';
 import Settings from './pages/Settings';
 
@@ -26,7 +26,7 @@ function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/boards" element={<Boards />} />
+            <Route path="/boards" element={<BoardList />} />
             <Route path="/boards/:id" element={<BoardDetail />} />
             <Route path="/settings" element={<Settings />} />
           </Route>

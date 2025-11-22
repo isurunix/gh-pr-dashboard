@@ -1,13 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { KanbanBoard } from '../components/kanban/KanbanBoard';
+import { EditBoardModal } from '../components/boards/EditBoardModal';
+import { DeleteBoardDialog } from '../components/boards/DeleteBoardDialog';
 import { useBoardStore } from '../store/boardStore';
+import type { BoardPullRequest } from '../types';
 import { BoardStatus } from '../types';
 
 export default function BoardDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const { fetchBoard, fetchBoardPRs, updatePRStatusById } = useBoardStore();
 
   const boardId = parseInt(id || '0');
@@ -27,12 +34,38 @@ export default function BoardDetail() {
     refetchInterval: 30000, // Refresh every 30 seconds
   });
 
-  // Mutation for updating PR status
+  // Mutation for updating PR status with optimistic updates
   const updateStatusMutation = useMutation({
     mutationFn: ({ prId, newStatus }: { prId: number; newStatus: BoardStatus }) =>
       updatePRStatusById(boardId, prId, newStatus),
-    onSuccess: () => {
-      // Invalidate and refetch
+    onMutate: async ({ prId, newStatus }) => {
+      // Cancel any outgoing refetches
+      await queryClient.cancelQueries({ queryKey: ['boardPRs', boardId] });
+
+      // Snapshot the previous value
+      const previousPRs = queryClient.getQueryData<BoardPullRequest[]>(['boardPRs', boardId]);
+
+      // Optimistically update to the new value
+      if (previousPRs) {
+        queryClient.setQueryData<BoardPullRequest[]>(
+          ['boardPRs', boardId],
+          previousPRs.map((pr) =>
+            pr.id === prId ? { ...pr, status: newStatus } : pr
+          )
+        );
+      }
+
+      // Return context with the previous value
+      return { previousPRs };
+    },
+    onError: (_err, _variables, context) => {
+      // Rollback to the previous value on error
+      if (context?.previousPRs) {
+        queryClient.setQueryData(['boardPRs', boardId], context.previousPRs);
+      }
+    },
+    onSettled: () => {
+      // Always refetch after error or success
       queryClient.invalidateQueries({ queryKey: ['boardPRs', boardId] });
     },
   });
@@ -101,13 +134,20 @@ export default function BoardDetail() {
             {pullRequests.length} {pullRequests.length === 1 ? 'PR' : 'PRs'}
           </span>
           <button
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
-            aria-label="Board settings"
+            onClick={() => setShowEditModal(true)}
+            className="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
+            aria-label="Edit board"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
+            <PencilIcon className="w-4 h-4" />
+            Edit
+          </button>
+          <button
+            onClick={() => setShowDeleteDialog(true)}
+            className="px-3 py-2 text-sm font-medium text-red-700 bg-white border border-red-300 rounded-lg hover:bg-red-50 flex items-center gap-2"
+            aria-label="Delete board"
+          >
+            <TrashIcon className="w-4 h-4" />
+            Delete
           </button>
         </div>
       </div>
@@ -119,6 +159,20 @@ export default function BoardDetail() {
           onUpdatePRStatus={handleUpdatePRStatus}
         />
       </div>
+
+      {/* Modals */}
+      {showEditModal && (
+        <EditBoardModal
+          isOpen={showEditModal}
+          onClose={() => setShowEditModal(false)}
+          board={board}
+        />
+      )}
+      <DeleteBoardDialog
+        isOpen={showDeleteDialog}
+        onClose={() => setShowDeleteDialog(false)}
+        board={board}
+      />
     </div>
   );
 }
