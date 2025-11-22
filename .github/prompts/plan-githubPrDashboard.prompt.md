@@ -100,18 +100,18 @@ A dockerized single-user web application for managing GitHub PR reviews locally.
 
 ---
 
-### **Phase 4: Data Export & Import (Week 3)**
+### **Phase 4: Data Export & Import (Week 3)** ✅ COMPLETED
 
-**Backend: Export/Import**
-- [ ] Create `ExportService` with methods: exportBoards, exportBoard(id)
-- [ ] Generate JSON structure: boards array with nested pull_requests
-- [ ] Create `ImportService` with methods: importBoards, validateImport
-- [ ] Add validation for import data schema (board names, PR references)
-- [ ] Handle conflicts (duplicate boards - skip or overwrite based on flag)
-- [ ] Create `ExportController` with endpoints: `GET /api/export/boards`, `GET /api/export/boards/{id}`, `POST /api/import/boards`
-- [ ] Create DTOs: `ExportDataDTO`, `ImportRequestDTO`, `ImportResultDTO`
-- [ ] Write unit tests for export/import logic
-- [ ] Write integration tests with sample export files
+**Backend: Export/Import** ✅
+- [x] Create `ExportService` with methods: exportAllBoards, exportBoard(id)
+- [x] Generate JSON structure: boards array with nested pull_requests
+- [x] Create `ImportService` with methods: importBoards, validateImport
+- [x] Add validation for import data schema (board names, PR references)
+- [x] Handle conflicts (duplicate boards - skip or overwrite based on flag)
+- [x] Create `ExportController` with endpoints: `GET /api/export/boards`, `GET /api/export/boards/{id}`, `POST /api/import/boards`, `POST /api/import/boards/validate`
+- [x] Create DTOs: `ExportDataDTO`, `ExportedBoardDTO`, `ExportedPullRequestDTO`, `ImportRequestDTO`, `ImportResultDTO`
+- [x] Write unit tests for export/import logic (20 tests: 6 ExportService + 14 ImportService, all passing)
+- [ ] Write integration tests with sample export files _(deferred to Phase 8)_
 
 ---
 
