@@ -131,8 +131,16 @@ A dockerized single-user web application for managing GitHub PR reviews locally.
 - [x] Implement boardStore and dashboardStore (Zustand)
 - [x] Add Layout and AuthGuard components with React Router
 - [x] Fix all TypeScript lint errors
-- [ ] Write tests for GitHub service with MSW mocking GitHub API _(deferred to Phase 8)_
-- [ ] Create MSW handlers for GitHub API endpoints _(deferred to Phase 8)_
+
+**Phase 5 Testing** _(To be completed before Phase 6)_
+- [ ] Write unit tests for githubService (token management, API calls, error handling)
+- [ ] Write unit tests for apiService (all backend endpoints)
+- [ ] Write unit tests for authStore (setToken, clearToken, validateToken)
+- [ ] Write unit tests for boardStore (CRUD operations)
+- [ ] Write unit tests for dashboardStore (metrics fetching)
+- [ ] Create MSW handlers for GitHub API and backend API
+- [ ] Write tests for Login component (form submission, error handling)
+- [ ] Write tests for AuthGuard component (redirect logic)
 
 **Frontend: PR Discovery & Filtering** _(moved to Phase 6)_
 - [ ] Create `PRSearch` component (search by repo, base branch, labels, author)
@@ -147,93 +155,131 @@ A dockerized single-user web application for managing GitHub PR reviews locally.
 
 ### **Phase 6: Frontend - Board UI (Week 4-5)**
 
-**Frontend: Board State Management**
-- [ ] Create Zustand store for board state (boards list, active board, PRs per column)
-- [ ] Implement `boardService.ts` (API client for backend board endpoints)
-- [ ] Add React Query hooks: `useBoards`, `useBoard`, `useCreateBoard`, `useUpdateBoard`, `useDeleteBoard`
-- [ ] Add hooks for PR management: `useAddPRToBoard`, `useRemovePRFromBoard`, `useUpdatePRStatus`
-- [ ] Implement optimistic updates for drag-and-drop operations
-
 **Frontend: Kanban Board UI**
 - [ ] Create `BoardList` page (grid/list of all boards, create new button)
-- [ ] Create `BoardDetail` page component
+- [ ] Implement `BoardCard` component for board list
+- [ ] Create `BoardDetail` page with board header and kanban layout
 - [ ] Implement `KanbanColumn` component (TODO, IN_PROGRESS, IN_REVIEW, DONE columns)
 - [ ] Create `PRCard` component (displays PR info from GitHub API + drag handle)
 - [ ] Integrate dnd-kit for drag-and-drop between columns
 - [ ] Implement drop handlers to call API (updatePRStatus endpoint)
 - [ ] Add PR detail modal showing full GitHub data
 - [ ] Add "Remove from Board" action
-- [ ] Show loading states while fetching GitHub data
-- [ ] Write tests for board UI components with MSW
-- [ ] Create MSW handlers for backend board endpoints
+- [ ] Show loading states and skeletons while fetching GitHub data
+- [ ] Implement error boundaries for API failures
 
 **Frontend: Board Management**
 - [ ] Create `CreateBoardModal` component (name, description, color picker)
 - [ ] Create `EditBoardModal` component
-- [ ] Create `BoardSettings` component
-- [ ] Add delete board confirmation dialog
-- [ ] Implement board search/filter
-- [ ] Write tests for board CRUD operations
+- [ ] Create `DeleteBoardDialog` confirmation component
+- [ ] Implement board settings menu
+- [ ] Add board search/filter functionality
+- [ ] Implement board reordering (drag-and-drop)
+
+**Frontend: PR Discovery & Search**
+- [ ] Create `PRSearchModal` component (search by repo, base branch, labels, author)
+- [ ] Implement client-side filtering logic
+- [ ] Create `PRList` component to display search results
+- [ ] Add "Add to Board" action on each PR card
+- [ ] Show PR metadata (title, author, status, labels, base branch)
+- [ ] Add sorting options (by date, status, repo)
+
+**Phase 6 Testing** _(Complete during development)_
+- [ ] Write unit tests for KanbanColumn component
+- [ ] Write unit tests for PRCard component (rendering, interactions)
+- [ ] Write tests for drag-and-drop logic with @dnd-kit/core testing utilities
+- [ ] Write tests for CreateBoardModal (form validation, submission)
+- [ ] Write tests for DeleteBoardDialog
+- [ ] Write integration tests for BoardList page
+- [ ] Write integration tests for BoardDetail page with MSW
+- [ ] Test optimistic updates and error rollback
+- [ ] Test PR search and filtering logic
+- [ ] Create MSW handlers for all board endpoints
 
 ---
 
-### **Phase 7: Frontend - Dashboard & Polish (Week 5-6)**
+### **Phase 7: Frontend - Dashboard & Settings (Week 5-6)**
 
 **Frontend: Dashboard Overview**
-- [ ] Create `Dashboard` page component (landing page after PAT setup)
-- [ ] Implement `dashboardService.ts` (API client for backend dashboard endpoints)
-- [ ] Create metric cards: total PRs, PRs per status across all boards
-- [ ] Add board-specific metrics view (filter by board)
-- [ ] Create simple charts (bar/pie charts for PR distribution)
-- [ ] Add quick links to boards
-- [ ] Write tests for `Dashboard` component with MSW
+- [ ] Implement `Dashboard` page with metrics from backend API
+- [ ] Create `MetricCard` component (total PRs, PRs per status)
+- [ ] Add board-specific metrics section
+- [ ] Create `MetricsChart` component (bar/pie charts for PR distribution)
+- [ ] Add quick links to boards with PR counts
+- [ ] Add "Refresh" button to reload metrics
+- [ ] Show loading states and error handling
+
+**Frontend: Settings Page**
+- [ ] Implement `Settings` page component
+- [ ] Add PAT management section (view/update/clear token)
+- [ ] Add theme toggle (light/dark mode) - optional
+- [ ] Add refresh interval configuration
+- [ ] Show GitHub API rate limit information
+- [ ] Add "Export All Boards" button
+- [ ] Create `ImportModal` for JSON import with validation
+- [ ] Add success/error toast notifications
 
 **Frontend: Export/Import UI**
 - [ ] Add "Export" button in board settings (downloads JSON file)
+- [ ] Implement export functionality for single board
 - [ ] Create `ImportModal` component (file upload, validation, preview)
-- [ ] Implement `exportService.ts` (API client)
 - [ ] Show import preview (list of boards to be imported)
 - [ ] Handle import conflicts with confirmation dialog
-- [ ] Add success/error notifications
-- [ ] Write tests for export/import flows
+- [ ] Add import progress indicator
+- [ ] Show import results (imported, skipped, failed counts)
 
 **UI/UX Polish**
-- [ ] Add loading skeletons for async operations
-- [ ] Implement toast notifications for user actions
-- [ ] Add keyboard shortcuts (e.g., create board, search)
-- [ ] Ensure responsive design (mobile-friendly)
-- [ ] Add dark mode support (optional)
+- [ ] Add loading skeletons for all async operations
+- [ ] Implement toast notification system
+- [ ] Add keyboard shortcuts (create board: Ctrl+B, search: Ctrl+K)
+- [ ] Ensure responsive design (mobile-friendly layouts)
 - [ ] Improve error messages with actionable guidance
 - [ ] Add empty states with helpful CTAs
 - [ ] Polish animations and transitions
+- [ ] Add confirmation dialogs for destructive actions
+
+**Phase 7 Testing** _(Complete during development)_
+- [ ] Write unit tests for Dashboard component
+- [ ] Write unit tests for MetricCard and MetricsChart
+- [ ] Write unit tests for Settings page
+- [ ] Write tests for ImportModal (validation, preview, submission)
+- [ ] Write tests for export functionality
+- [ ] Write integration tests for dashboard metrics flow
+- [ ] Test toast notifications
+- [ ] Test keyboard shortcuts
+- [ ] Test responsive layouts
+- [ ] Create MSW handlers for dashboard and export/import endpoints
 
 ---
 
-### **Phase 8: Testing & Documentation (Week 6-7)**
+### **Phase 8: Integration Testing & Documentation (Week 6-7)**
 
-**Backend Testing**
-- [ ] Achieve >80% code coverage for services
-- [ ] Write integration tests for all controllers
+**Backend Integration Testing** _(Previously deferred from Phases 2-4)_
+- [ ] Write integration tests for BoardController (all CRUD endpoints)
+- [ ] Write integration tests for DashboardController (metrics endpoints)
+- [ ] Write integration tests for ExportController (export/import endpoints)
 - [ ] Add end-to-end tests with TestContainers (SQLite)
-- [ ] Test GitHub API error scenarios (rate limits, auth failures)
 - [ ] Test concurrent updates and optimistic locking
-- [ ] Performance test PR sync with large datasets
-- [ ] Add test for cooldown mechanism
+- [ ] Test error scenarios and validation
+- [ ] Achieve >80% backend code coverage
+- [ ] Run coverage report and address gaps
 
-**Frontend Testing**
-- [ ] Achieve >80% component test coverage
-- [ ] Test all user flows with MSW (GitHub auth, boards, PRs, dashboard)
-- [ ] Add accessibility tests (axe-core)
-- [ ] Test drag-and-drop edge cases
-- [ ] Test error handling and loading states
-- [ ] Add visual regression tests (optional: Chromatic/Percy)
+**Frontend E2E Testing** _(Critical user flows)_
+- [ ] E2E test: Login flow (PAT input, validation, authentication)
+- [ ] E2E test: Create board flow (form validation, API call, navigation)
+- [ ] E2E test: Add PR to board flow (search, select, add, verify)
+- [ ] E2E test: Drag-and-drop PR between columns (UI update, API call)
+- [ ] E2E test: Dashboard metrics display (data loading, rendering)
+- [ ] E2E test: Export/import boards (file download, upload, validation)
+- [ ] Test error handling and recovery flows
+- [ ] Test accessibility with axe-core
 
 **API Documentation**
 - [ ] Complete OpenAPI annotations on all endpoints
-- [ ] Add example requests/responses
+- [ ] Add example requests/responses for all endpoints
 - [ ] Document error codes and messages
 - [ ] Test Swagger UI at `/swagger-ui.html`
-- [ ] Generate OpenAPI JSON/YAML file
+- [ ] Generate OpenAPI JSON/YAML file for frontend reference
 
 **User Documentation**
 - [ ] Write comprehensive `README.md` with getting started guide

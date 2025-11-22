@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 
-export default function AuthGuard() {
+export function AuthGuard() {
   const { isAuthenticated, isLoading } = useAuthStore();
 
   if (isLoading) {
@@ -21,3 +21,5 @@ export default function AuthGuard() {
 
   return <Outlet />;
 }
+
+export default AuthGuard;
