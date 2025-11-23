@@ -47,11 +47,14 @@ public class BoardController {
     }
 
     @PostMapping
-    @Operation(summary = "Create board", description = "Create a new board")
+    @Operation(
+            summary = "Create board",
+            description = "Create a new board with specified name, description, color, and position. Board names must be unique."
+    )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Board created successfully"),
-            @ApiResponse(responseCode = "400", description = "Invalid request"),
-            @ApiResponse(responseCode = "409", description = "Board name already exists")
+            @ApiResponse(responseCode = "400", description = "Invalid request - validation failed (e.g., empty name, invalid color format)"),
+            @ApiResponse(responseCode = "409", description = "Conflict - board name already exists")
     })
     public ResponseEntity<BoardDTO> createBoard(@Valid @RequestBody CreateBoardRequest request) {
         log.info("POST /api/boards - Creating board: {}", request.getName());
@@ -86,12 +89,15 @@ public class BoardController {
     }
 
     @PostMapping("/{id}/pull-requests")
-    @Operation(summary = "Add PR to board", description = "Add a pull request to a board")
+    @Operation(
+            summary = "Add PR to board",
+            description = "Add a GitHub pull request to a board. The PR is identified by repository (owner/repo) and PR number. Initial status defaults to TODO if not specified."
+    )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "PR added successfully"),
-            @ApiResponse(responseCode = "400", description = "Invalid request"),
-            @ApiResponse(responseCode = "404", description = "Board not found"),
-            @ApiResponse(responseCode = "409", description = "PR already exists on board")
+            @ApiResponse(responseCode = "400", description = "Invalid request - validation failed (e.g., invalid repository format, negative PR number)"),
+            @ApiResponse(responseCode = "404", description = "Board not found with specified ID"),
+            @ApiResponse(responseCode = "409", description = "Conflict - PR already exists on this board")
     })
     public ResponseEntity<BoardPullRequestDTO> addPullRequest(@PathVariable Long id,
                                                                @Valid @RequestBody AddPRRequest request) {
@@ -101,10 +107,13 @@ public class BoardController {
     }
 
     @DeleteMapping("/{boardId}/pull-requests")
-    @Operation(summary = "Remove PR from board", description = "Remove a pull request from a board")
+    @Operation(
+            summary = "Remove PR from board",
+            description = "Remove a pull request from a board using query parameters to specify the PR. Use repository (owner/repo format) and prNumber to identify the PR."
+    )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "204", description = "PR removed successfully"),
-            @ApiResponse(responseCode = "404", description = "Board or PR not found")
+            @ApiResponse(responseCode = "204", description = "PR removed successfully - no content returned"),
+            @ApiResponse(responseCode = "404", description = "Board or PR not found with specified identifiers")
     })
     public ResponseEntity<Void> removePullRequest(@PathVariable Long boardId,
                                                    @RequestParam String repository,
@@ -115,11 +124,14 @@ public class BoardController {
     }
 
     @PutMapping("/{boardId}/pull-requests")
-    @Operation(summary = "Update PR status", description = "Update pull request status and display order")
+    @Operation(
+            summary = "Update PR status",
+            description = "Update pull request status (TODO, IN_PROGRESS, IN_REVIEW, DONE) and display order within a board. Useful for drag-and-drop kanban functionality."
+    )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "PR status updated successfully"),
-            @ApiResponse(responseCode = "400", description = "Invalid request"),
-            @ApiResponse(responseCode = "404", description = "Board or PR not found")
+            @ApiResponse(responseCode = "400", description = "Invalid request - validation failed (e.g., invalid status value)"),
+            @ApiResponse(responseCode = "404", description = "Board or PR not found with specified identifiers")
     })
     public ResponseEntity<BoardPullRequestDTO> updatePullRequestStatus(@PathVariable Long boardId,
                                                                         @Valid @RequestBody UpdatePRStatusRequest request) {
