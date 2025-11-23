@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: "jdbc:sqlite::memory:"
+    driver-class-name: org.sqlite.JDBC
+  
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  
+  security:
+    user:
+      name: test
+      password: disabled
+
+server:
+  port: 0
+
+logging:
+  level:
+    com.isurunix.ghdashboard: DEBUG

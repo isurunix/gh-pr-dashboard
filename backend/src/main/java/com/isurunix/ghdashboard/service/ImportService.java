@@ -76,6 +76,7 @@ public class ImportService {
             // Overwrite existing board
             board = existingBoard.get();
             log.debug("Overwriting existing board: {}", board.getName());
+            result.addWarning("Overwriting existing board: " + exportedBoard.getName());
             
             // Delete existing pull requests
             List<BoardPullRequest> existingPRs = boardPullRequestRepository

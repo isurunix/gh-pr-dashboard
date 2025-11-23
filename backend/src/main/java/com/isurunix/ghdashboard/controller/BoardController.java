@@ -100,21 +100,21 @@ public class BoardController {
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @DeleteMapping("/{boardId}/pull-requests/{repository}/{prNumber}")
+    @DeleteMapping("/{boardId}/pull-requests")
     @Operation(summary = "Remove PR from board", description = "Remove a pull request from a board")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "PR removed successfully"),
             @ApiResponse(responseCode = "404", description = "Board or PR not found")
     })
     public ResponseEntity<Void> removePullRequest(@PathVariable Long boardId,
-                                                   @PathVariable String repository,
-                                                   @PathVariable Integer prNumber) {
-        log.info("DELETE /api/boards/{}/pull-requests/{}/{} - Removing PR", boardId, repository, prNumber);
+                                                   @RequestParam String repository,
+                                                   @RequestParam Integer prNumber) {
+        log.info("DELETE /api/boards/{}/pull-requests?repository={}&prNumber={} - Removing PR", boardId, repository, prNumber);
         boardService.removePullRequest(boardId, repository, prNumber);
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping("/{boardId}/pull-requests/{repository}/{prNumber}/status")
+    @PutMapping("/{boardId}/pull-requests")
     @Operation(summary = "Update PR status", description = "Update pull request status and display order")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "PR status updated successfully"),
@@ -122,11 +122,9 @@ public class BoardController {
             @ApiResponse(responseCode = "404", description = "Board or PR not found")
     })
     public ResponseEntity<BoardPullRequestDTO> updatePullRequestStatus(@PathVariable Long boardId,
-                                                                        @PathVariable String repository,
-                                                                        @PathVariable Integer prNumber,
                                                                         @Valid @RequestBody UpdatePRStatusRequest request) {
-        log.info("PUT /api/boards/{}/pull-requests/{}/{}/status - Updating PR status", boardId, repository, prNumber);
-        return ResponseEntity.ok(boardService.updatePullRequestStatus(boardId, repository, prNumber, request));
+        log.info("PUT /api/boards/{}/pull-requests - Updating PR {}/{} status", boardId, request.getRepository(), request.getPrNumber());
+        return ResponseEntity.ok(boardService.updatePullRequestStatus(boardId, request.getRepository(), request.getPrNumber(), request));
     }
 
     @GetMapping("/{id}/pull-requests")
