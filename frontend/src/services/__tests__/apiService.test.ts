@@ -119,7 +119,9 @@ describe('apiService', () => {
 
       await apiService.removePullRequestFromBoard(1, 'owner/repo', 123);
 
-      expect(mockDelete).toHaveBeenCalledWith('/boards/1/pull-requests/owner/repo/123');
+      expect(mockDelete).toHaveBeenCalledWith('/boards/1/pull-requests', {
+        params: { repository: 'owner/repo', prNumber: 123 },
+      });
     });
 
     it('should update pull request status', async () => {
@@ -131,8 +133,8 @@ describe('apiService', () => {
 
       expect(result).toEqual(response);
       expect(mockPut).toHaveBeenCalledWith(
-        '/boards/1/pull-requests/owner/repo/123/status',
-        { boardStatus: 'IN_PROGRESS' }
+        '/boards/1/pull-requests',
+        { repository: 'owner/repo', prNumber: 123, boardStatus: 'IN_PROGRESS' }
       );
     });
   });

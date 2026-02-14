@@ -74,7 +74,9 @@ class APIService {
     repository: string,
     prNumber: number
   ): Promise<void> {
-    await this.client.delete(`/boards/${boardId}/pull-requests/${repository}/${prNumber}`);
+    await this.client.delete(`/boards/${boardId}/pull-requests`, {
+      params: { repository, prNumber },
+    });
   }
 
   async updatePullRequestStatus(
@@ -84,8 +86,12 @@ class APIService {
     data: UpdatePRStatusRequest
   ): Promise<BoardPullRequest> {
     const response = await this.client.put<BoardPullRequest>(
-      `/boards/${boardId}/pull-requests/${repository}/${prNumber}/status`,
-      data
+      `/boards/${boardId}/pull-requests`,
+      {
+        repository,
+        prNumber,
+        ...data,
+      }
     );
     return response.data;
   }

@@ -104,6 +104,8 @@ export const backendHandlers = [
         id: 1,
         name: 'Sprint 1',
         description: 'Sprint 1 board',
+        position: 0,
+        color: '#3b82f6',
         createdAt: '2025-11-01T00:00:00Z',
         updatedAt: '2025-11-22T00:00:00Z',
         version: 1,
@@ -112,6 +114,8 @@ export const backendHandlers = [
         id: 2,
         name: 'Sprint 2',
         description: 'Sprint 2 board',
+        position: 1,
+        color: '#10b981',
         createdAt: '2025-11-10T00:00:00Z',
         updatedAt: '2025-11-22T00:00:00Z',
         version: 1,
@@ -125,9 +129,22 @@ export const backendHandlers = [
       id: parseInt(params.id as string),
       name: `Board ${params.id}`,
       description: `Test board ${params.id}`,
+      position: 0,
+      color: '#3b82f6',
       createdAt: '2025-11-01T00:00:00Z',
       updatedAt: '2025-11-22T00:00:00Z',
       version: 1,
+      pullRequests: [
+        {
+          id: 1,
+          boardId: parseInt(params.id as string),
+          repository: 'owner/repo',
+          prNumber: 42,
+          boardStatus: 'TODO',
+          displayOrder: 0,
+          addedAt: '2025-11-01T00:00:00Z',
+        },
+      ],
     });
   }),
 
@@ -162,63 +179,149 @@ export const backendHandlers = [
     return new HttpResponse(null, { status: 204 });
   }),
 
+  // Get board pull requests
+  http.get(`${BACKEND_API_URL}/boards/:id/pull-requests`, ({ params }) => {
+    return HttpResponse.json([
+      {
+        id: 1,
+        boardId: parseInt(params.id as string),
+        repository: 'owner/repo',
+        prNumber: 42,
+        boardStatus: 'TODO',
+        displayOrder: 0,
+        addedAt: '2025-11-01T00:00:00Z',
+      },
+      {
+        id: 2,
+        boardId: parseInt(params.id as string),
+        repository: 'owner/repo',
+        prNumber: 43,
+        boardStatus: 'IN_PROGRESS',
+        displayOrder: 0,
+        addedAt: '2025-11-02T00:00:00Z',
+      },
+    ]);
+  }),
+
   // Add pull request to board
-  http.post(`${BACKEND_API_URL}/boards/:id/pull-requests`, async ({ params }) => {
+  http.post(`${BACKEND_API_URL}/boards/:id/pull-requests`, async ({ params, request }) => {
+    const body = (await request.json()) as {
+      repository: string;
+      prNumber: number;
+      boardStatus?: string;
+    };
     return HttpResponse.json(
       {
+        id: Math.floor(Math.random() * 1000),
         boardId: parseInt(params.id as string),
-        pullRequestId: Math.floor(Math.random() * 1000),
+        repository: body.repository,
+        prNumber: body.prNumber,
+        boardStatus: body.boardStatus || 'TODO',
+        displayOrder: 0,
+        addedAt: new Date().toISOString(),
       },
       { status: 201 }
     );
   }),
 
-  // Remove pull request from board
-  http.delete(`${BACKEND_API_URL}/boards/:boardId/pull-requests/:prId`, () => {
+  // Remove pull request from board (uses query params)
+  http.delete(`${BACKEND_API_URL}/boards/:boardId/pull-requests`, () => {
     return new HttpResponse(null, { status: 204 });
   }),
 
-  // Update pull request status
-  http.patch(`${BACKEND_API_URL}/boards/:boardId/pull-requests/:prId/status`, async ({ request }) => {
-    const body = await request.json();
+  // Update pull request status (uses request body with repository, prNumber, boardStatus)
+  http.put(`${BACKEND_API_URL}/boards/:boardId/pull-requests`, async ({ params, request }) => {
+    const body = (await request.json()) as {
+      repository: string;
+      prNumber: number;
+      boardStatus: string;
+      displayOrder?: number;
+    };
     return HttpResponse.json({
-      boardId: 1,
-      pullRequestId: 1,
-      status: (body as { status: string }).status,
+      id: 1,
+      boardId: parseInt(params.boardId as string),
+      repository: body.repository,
+      prNumber: body.prNumber,
+      boardStatus: body.boardStatus,
+      displayOrder: body.displayOrder ?? 0,
+      addedAt: '2025-11-01T00:00:00Z',
     });
   }),
 
   // Get dashboard metrics
   http.get(`${BACKEND_API_URL}/dashboard/metrics`, () => {
     return HttpResponse.json({
-      totalPullRequests: 25,
-      openPullRequests: 18,
-      reviewsNeeded: 10,
-      mergedThisWeek: 7,
+      totalPRs: 25,
+      totalBoards: 3,
+      overallStatusCounts: [
+        { status: 'TODO', count: 8 },
+        { status: 'IN_PROGRESS', count: 7 },
+        { status: 'IN_REVIEW', count: 5 },
+        { status: 'DONE', count: 5 },
+      ],
+      boardMetrics: [
+        {
+          boardId: 1,
+          boardName: 'Sprint 1',
+          totalPRs: 12,
+          statusCounts: [
+            { status: 'TODO', count: 3 },
+            { status: 'IN_PROGRESS', count: 5 },
+            { status: 'IN_REVIEW', count: 3 },
+            { status: 'DONE', count: 1 },
+          ],
+          completionPercentage: 8.33,
+        },
+      ],
     });
   }),
 
   // Get board metrics
-  http.get(`${BACKEND_API_URL}/dashboard/metrics/board/:id`, ({ params }) => {
+  http.get(`${BACKEND_API_URL}/dashboard/boards/:id/metrics`, ({ params }) => {
     return HttpResponse.json({
       boardId: parseInt(params.id as string),
-      totalPullRequests: 12,
-      todoCount: 3,
-      inProgressCount: 5,
-      inReviewCount: 3,
-      doneCount: 1,
+      boardName: `Board ${params.id}`,
+      totalPRs: 12,
+      statusCounts: [
+        { status: 'TODO', count: 3 },
+        { status: 'IN_PROGRESS', count: 5 },
+        { status: 'IN_REVIEW', count: 3 },
+        { status: 'DONE', count: 1 },
+      ],
+      completionPercentage: 8.33,
     });
   }),
 
   // Export boards
   http.get(`${BACKEND_API_URL}/export/boards`, () => {
     return HttpResponse.json({
-      version: '1.0',
+      exportVersion: '1.0',
       exportedAt: new Date().toISOString(),
       boards: [
         {
           name: 'Sprint 1',
           description: 'Sprint 1 board',
+          position: 0,
+          color: '#3b82f6',
+          createdAt: '2025-11-01T00:00:00Z',
+          pullRequests: [],
+        },
+      ],
+    });
+  }),
+
+  // Export specific board
+  http.get(`${BACKEND_API_URL}/export/boards/:id`, () => {
+    return HttpResponse.json({
+      exportVersion: '1.0',
+      exportedAt: new Date().toISOString(),
+      boards: [
+        {
+          name: 'Sprint 1',
+          description: 'Sprint 1 board',
+          position: 0,
+          color: '#3b82f6',
+          createdAt: '2025-11-01T00:00:00Z',
           pullRequests: [],
         },
       ],
@@ -228,19 +331,22 @@ export const backendHandlers = [
   // Import boards
   http.post(`${BACKEND_API_URL}/import/boards`, async () => {
     return HttpResponse.json({
+      totalBoards: 2,
       importedBoards: 2,
-      importedPullRequests: 10,
       skippedBoards: 0,
+      failedBoards: 0,
       errors: [],
+      warnings: [],
     });
   }),
 
   // Validate import
-  http.post(`${BACKEND_API_URL}/import/validate`, async () => {
+  http.post(`${BACKEND_API_URL}/import/boards/validate`, async () => {
     return HttpResponse.json({
-      valid: true,
-      boardsCount: 2,
-      pullRequestsCount: 10,
+      totalBoards: 2,
+      importedBoards: 0,
+      skippedBoards: 0,
+      failedBoards: 0,
       errors: [],
       warnings: [],
     });
