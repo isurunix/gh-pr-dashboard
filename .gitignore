@@ -4,6 +4,10 @@
 *.iml
 *.ipr
 *.iws
+.classpath
+.project
+.factorypath
+.settings/
 
 # OS
 .DS_Store

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+e2e/
+.git
+*.md
+.env*
+.vscode/
+.DS_Store
