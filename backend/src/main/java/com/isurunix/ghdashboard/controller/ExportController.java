@@ -6,6 +6,7 @@ import com.isurunix.ghdashboard.dto.ImportResultDTO;
 import com.isurunix.ghdashboard.service.ExportService;
 import com.isurunix.ghdashboard.service.ImportService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -41,7 +42,8 @@ public class ExportController {
             @ApiResponse(responseCode = "200", description = "Successfully exported board"),
             @ApiResponse(responseCode = "404", description = "Board not found")
     })
-    public ResponseEntity<ExportDataDTO> exportBoard(@PathVariable Long id) {
+    public ResponseEntity<ExportDataDTO> exportBoard(
+            @Parameter(description = "Board ID", example = "1") @PathVariable Long id) {
         log.debug("GET /api/export/boards/{} - Exporting board", id);
         return ResponseEntity.ok(exportService.exportBoard(id));
     }

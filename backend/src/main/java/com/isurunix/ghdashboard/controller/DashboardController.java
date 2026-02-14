@@ -4,6 +4,7 @@ import com.isurunix.ghdashboard.dto.BoardMetricsDTO;
 import com.isurunix.ghdashboard.dto.DashboardMetricsDTO;
 import com.isurunix.ghdashboard.service.DashboardService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -37,7 +38,8 @@ public class DashboardController {
             @ApiResponse(responseCode = "200", description = "Successfully retrieved board metrics"),
             @ApiResponse(responseCode = "404", description = "Board not found")
     })
-    public ResponseEntity<BoardMetricsDTO> getBoardMetrics(@PathVariable Long id) {
+    public ResponseEntity<BoardMetricsDTO> getBoardMetrics(
+            @Parameter(description = "Board ID", example = "1") @PathVariable Long id) {
         log.debug("GET /api/dashboard/boards/{}/metrics - Fetching board metrics", id);
         return ResponseEntity.ok(dashboardService.getBoardMetrics(id));
     }

@@ -4,6 +4,7 @@ import com.isurunix.ghdashboard.dto.*;
 import com.isurunix.ghdashboard.model.BoardStatus;
 import com.isurunix.ghdashboard.service.BoardService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -41,7 +42,8 @@ public class BoardController {
             @ApiResponse(responseCode = "200", description = "Successfully retrieved board"),
             @ApiResponse(responseCode = "404", description = "Board not found")
     })
-    public ResponseEntity<BoardDTO> getBoard(@PathVariable Long id) {
+    public ResponseEntity<BoardDTO> getBoard(
+            @Parameter(description = "Board ID", example = "1") @PathVariable Long id) {
         log.debug("GET /api/boards/{} - Fetching board", id);
         return ResponseEntity.ok(boardService.getBoard(id));
     }
@@ -70,8 +72,9 @@ public class BoardController {
             @ApiResponse(responseCode = "404", description = "Board not found"),
             @ApiResponse(responseCode = "409", description = "Board name already exists")
     })
-    public ResponseEntity<BoardDTO> updateBoard(@PathVariable Long id,
-                                                 @Valid @RequestBody UpdateBoardRequest request) {
+    public ResponseEntity<BoardDTO> updateBoard(
+            @Parameter(description = "Board ID", example = "1") @PathVariable Long id,
+            @Valid @RequestBody UpdateBoardRequest request) {
         log.info("PUT /api/boards/{} - Updating board", id);
         return ResponseEntity.ok(boardService.updateBoard(id, request));
     }
@@ -82,7 +85,8 @@ public class BoardController {
             @ApiResponse(responseCode = "204", description = "Board deleted successfully"),
             @ApiResponse(responseCode = "404", description = "Board not found")
     })
-    public ResponseEntity<Void> deleteBoard(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteBoard(
+            @Parameter(description = "Board ID", example = "1") @PathVariable Long id) {
         log.info("DELETE /api/boards/{} - Deleting board", id);
         boardService.deleteBoard(id);
         return ResponseEntity.noContent().build();
@@ -99,8 +103,9 @@ public class BoardController {
             @ApiResponse(responseCode = "404", description = "Board not found with specified ID"),
             @ApiResponse(responseCode = "409", description = "Conflict - PR already exists on this board")
     })
-    public ResponseEntity<BoardPullRequestDTO> addPullRequest(@PathVariable Long id,
-                                                               @Valid @RequestBody AddPRRequest request) {
+    public ResponseEntity<BoardPullRequestDTO> addPullRequest(
+            @Parameter(description = "Board ID", example = "1") @PathVariable Long id,
+            @Valid @RequestBody AddPRRequest request) {
         log.info("POST /api/boards/{}/pull-requests - Adding PR {}/{}", id, request.getRepository(), request.getPrNumber());
         BoardPullRequestDTO created = boardService.addPullRequest(id, request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
@@ -115,9 +120,10 @@ public class BoardController {
             @ApiResponse(responseCode = "204", description = "PR removed successfully - no content returned"),
             @ApiResponse(responseCode = "404", description = "Board or PR not found with specified identifiers")
     })
-    public ResponseEntity<Void> removePullRequest(@PathVariable Long boardId,
-                                                   @RequestParam String repository,
-                                                   @RequestParam Integer prNumber) {
+    public ResponseEntity<Void> removePullRequest(
+            @Parameter(description = "Board ID", example = "1") @PathVariable Long boardId,
+            @Parameter(description = "GitHub repository in owner/repo format", example = "facebook/react") @RequestParam String repository,
+            @Parameter(description = "GitHub PR number", example = "42") @RequestParam Integer prNumber) {
         log.info("DELETE /api/boards/{}/pull-requests?repository={}&prNumber={} - Removing PR", boardId, repository, prNumber);
         boardService.removePullRequest(boardId, repository, prNumber);
         return ResponseEntity.noContent().build();
@@ -133,19 +139,22 @@ public class BoardController {
             @ApiResponse(responseCode = "400", description = "Invalid request - validation failed (e.g., invalid status value)"),
             @ApiResponse(responseCode = "404", description = "Board or PR not found with specified identifiers")
     })
-    public ResponseEntity<BoardPullRequestDTO> updatePullRequestStatus(@PathVariable Long boardId,
-                                                                        @Valid @RequestBody UpdatePRStatusRequest request) {
+    public ResponseEntity<BoardPullRequestDTO> updatePullRequestStatus(
+            @Parameter(description = "Board ID", example = "1") @PathVariable Long boardId,
+            @Valid @RequestBody UpdatePRStatusRequest request) {
         log.info("PUT /api/boards/{}/pull-requests - Updating PR {}/{} status", boardId, request.getRepository(), request.getPrNumber());
         return ResponseEntity.ok(boardService.updatePullRequestStatus(boardId, request.getRepository(), request.getPrNumber(), request));
     }
 
     @GetMapping("/{id}/pull-requests")
-    @Operation(summary = "Get board PRs", description = "Get all pull requests for a board")
+    @Operation(summary = "Get board PRs", description = "Get all pull requests for a board, optionally filtered by status")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Successfully retrieved PRs")
+            @ApiResponse(responseCode = "200", description = "Successfully retrieved PRs"),
+            @ApiResponse(responseCode = "404", description = "Board not found")
     })
-    public ResponseEntity<List<BoardPullRequestDTO>> getBoardPullRequests(@PathVariable Long id,
-                                                                           @RequestParam(required = false) BoardStatus status) {
+    public ResponseEntity<List<BoardPullRequestDTO>> getBoardPullRequests(
+            @Parameter(description = "Board ID", example = "1") @PathVariable Long id,
+            @Parameter(description = "Filter by board status (optional)") @RequestParam(required = false) BoardStatus status) {
         log.debug("GET /api/boards/{}/pull-requests - Fetching PRs", id);
         if (status != null) {
             return ResponseEntity.ok(boardService.getBoardPullRequestsByStatus(id, status));
