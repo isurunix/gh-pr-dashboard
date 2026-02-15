@@ -5,7 +5,7 @@ import { server } from '../../mocks/server';
 import { useBoardStore } from '../boardStore';
 
 describe('boardStore', () => {
-  const API_BASE = 'http://localhost:8080/api';
+  const API_BASE = '/api';
 
   beforeEach(() => {
     // Reset store

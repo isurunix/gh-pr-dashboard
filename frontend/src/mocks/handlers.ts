@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 
 const GITHUB_API_URL = 'https://api.github.com';
-const BACKEND_API_URL = 'http://localhost:8080/api';
+const BACKEND_API_URL = '/api';
 
 // GitHub API mock handlers
 export const githubHandlers = [

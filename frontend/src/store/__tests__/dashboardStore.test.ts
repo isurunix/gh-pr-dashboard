@@ -5,7 +5,7 @@ import { server } from '../../mocks/server';
 import { useDashboardStore } from '../dashboardStore';
 
 describe('dashboardStore', () => {
-  const API_BASE = 'http://localhost:8080/api';
+  const API_BASE = '/api';
 
   beforeEach(() => {
     useDashboardStore.setState({
