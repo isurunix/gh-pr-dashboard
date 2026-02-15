@@ -4,7 +4,6 @@ import { githubService } from '../../services/githubService';
 import { useBoardStore } from '../../store/boardStore';
 import type { AddPRRequest } from '../../types';
 import { BoardStatus } from '../../types';
-import styles from './BoardModals.module.scss';
 
 interface AddPRModalProps {
   isOpen: boolean;
@@ -98,26 +97,38 @@ export function AddPRModal({ isOpen, onClose, boardId }: AddPRModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="modal-overlay" onClick={handleClose}>
+    <dialog className="modal modal-open" onClick={handleClose}>
       <div
-        className="modal modal--lg"
+        className="modal-box max-w-lg"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="modal-header">
-          <h2>Add Pull Request</h2>
-          <button className="modal-close" onClick={handleClose}>
-            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="font-bold text-lg">Add Pull Request</h3>
+          <button
+            className="btn btn-sm btn-circle btn-ghost"
+            onClick={handleClose}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+            >
               <path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z" />
             </svg>
           </button>
         </div>
 
-        <div className="modal-body">
-          <div className="form-group">
-            <label>Repository *</label>
+        <div className="flex flex-col gap-4">
+          <div className="form-control">
+            <label className="label">
+              <span className="label-text">Repository *</span>
+            </label>
             <input
               type="text"
-              className={`input ${errors.repository ? 'has-error' : ''}`}
+              className={`input input-bordered w-full ${
+                errors.repository ? 'input-error' : ''
+              }`}
               value={repository}
               onChange={(e) => {
                 setRepository(e.target.value);
@@ -126,15 +137,23 @@ export function AddPRModal({ isOpen, onClose, boardId }: AddPRModalProps) {
               placeholder="owner/repo"
             />
             {errors.repository && (
-              <p className="form-error">{errors.repository}</p>
+              <label className="label">
+                <span className="label-text-alt text-error">
+                  {errors.repository}
+                </span>
+              </label>
             )}
           </div>
 
-          <div className="form-group">
-            <label>PR Number *</label>
+          <div className="form-control">
+            <label className="label">
+              <span className="label-text">PR Number *</span>
+            </label>
             <input
               type="number"
-              className={`input ${errors.prNumber ? 'has-error' : ''}`}
+              className={`input input-bordered w-full ${
+                errors.prNumber ? 'input-error' : ''
+              }`}
               value={prNumber}
               onChange={(e) => {
                 setPrNumber(e.target.value);
@@ -143,35 +162,45 @@ export function AddPRModal({ isOpen, onClose, boardId }: AddPRModalProps) {
               placeholder="123"
             />
             {errors.prNumber && (
-              <p className="form-error">{errors.prNumber}</p>
+              <label className="label">
+                <span className="label-text-alt text-error">
+                  {errors.prNumber}
+                </span>
+              </label>
             )}
           </div>
 
           <button
             type="button"
-            className="btn btn-outline"
+            className="btn btn-outline w-full"
             onClick={handleSearch}
             disabled={isSearching}
-            style={{ width: '100%', justifyContent: 'center', marginBottom: 16 }}
           >
-            {isSearching ? 'Searching...' : 'Search PR'}
+            {isSearching ? (
+              <>
+                <span className="loading loading-spinner loading-xs" />
+                Searching...
+              </>
+            ) : (
+              'Search PR'
+            )}
           </button>
 
           {searchError && searchAttempted && (
-            <div className="alert alert-error" style={{ marginBottom: 16 }}>
+            <div className="alert alert-error text-sm">
               PR not found. Check the repository and PR number.
             </div>
           )}
 
           {prData && (
-            <div className={styles.prPreview}>
-              <h4 className={styles.prPreviewTitle}>
+            <div className="bg-base-200 rounded-lg p-4 space-y-3">
+              <h4 className="text-sm font-semibold">
                 #{prData.number}: {prData.title}
               </h4>
-              <div className={styles.prPreviewMeta}>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-base-content/60">
                 <span>
                   State:{' '}
-                  <strong>
+                  <strong className="text-base-content">
                     {prData.merged_at ? 'Merged' : prData.state}
                   </strong>
                 </span>
@@ -181,17 +210,19 @@ export function AddPRModal({ isOpen, onClose, boardId }: AddPRModalProps) {
                 </span>
               </div>
 
-              <div className={styles.statusPicker}>
-                <label style={{ fontSize: '0.8125rem', color: '#8b949e', marginBottom: 8, display: 'block' }}>
-                  Add to column
+              <div>
+                <label className="label">
+                  <span className="label-text text-xs">Add to column</span>
                 </label>
-                <div className={styles.statusOptions}>
+                <div className="flex gap-2 flex-wrap">
                   {STATUS_OPTIONS.map((opt) => (
                     <button
                       key={opt.value}
                       type="button"
-                      className={`${styles.statusOption} ${
-                        status === opt.value ? styles.statusSelected : ''
+                      className={`btn btn-sm ${
+                        status === opt.value
+                          ? 'btn-primary'
+                          : 'btn-ghost'
                       }`}
                       onClick={() => setStatus(opt.value)}
                     >
@@ -204,11 +235,13 @@ export function AddPRModal({ isOpen, onClose, boardId }: AddPRModalProps) {
           )}
 
           {errors.submit && (
-            <div className="alert alert-error">{errors.submit}</div>
+            <div className="alert alert-error text-sm">
+              {errors.submit}
+            </div>
           )}
         </div>
 
-        <div className="modal-footer">
+        <div className="modal-action">
           <button className="btn btn-ghost" onClick={handleClose}>
             Cancel
           </button>
@@ -217,10 +250,20 @@ export function AddPRModal({ isOpen, onClose, boardId }: AddPRModalProps) {
             onClick={handleAdd}
             disabled={!prData || addMutation.isPending}
           >
-            {addMutation.isPending ? 'Adding...' : 'Add to Board'}
+            {addMutation.isPending ? (
+              <>
+                <span className="loading loading-spinner loading-xs" />
+                Adding...
+              </>
+            ) : (
+              'Add to Board'
+            )}
           </button>
         </div>
       </div>
-    </div>
+      <form method="dialog" className="modal-backdrop">
+        <button onClick={handleClose}>close</button>
+      </form>
+    </dialog>
   );
 }

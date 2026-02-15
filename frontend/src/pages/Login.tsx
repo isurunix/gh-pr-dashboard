@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
-import styles from './Login.module.scss';
 
 export function Login() {
   const [token, setToken] = useState('');
@@ -30,60 +29,71 @@ export function Login() {
   };
 
   return (
-    <div className={styles.page}>
-      <div className={styles.card}>
-        <h1 className={styles.title}>GH Dashboard</h1>
-        <p className={styles.subtitle}>
-          Enter your GitHub Personal Access Token
-        </p>
+    <div className="flex items-center justify-center min-h-screen bg-base-200">
+      <div className="card bg-base-100 shadow-xl w-full max-w-md">
+        <div className="card-body">
+          <h1 className="card-title text-2xl justify-center">GH Dashboard</h1>
+          <p className="text-center text-base-content/60 text-sm">
+            Enter your GitHub Personal Access Token
+          </p>
 
-        <form onSubmit={handleSubmit} className={styles.form}>
-          <div className="form-group">
-            <label htmlFor="token">Personal Access Token</label>
-            <input
-              id="token"
-              type="password"
-              className={`input ${error ? 'has-error' : ''}`}
-              value={token}
-              onChange={(e) => setToken(e.target.value)}
-              placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
-              required
-              autoFocus
-            />
-            <p className="form-hint">
-              Need a token?{' '}
-              <a
-                href="https://github.com/settings/tokens/new?scopes=repo"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Create one on GitHub
-              </a>
-              {' '}&middot; Required scope: <code>repo</code>
-            </p>
-          </div>
+          <form onSubmit={handleSubmit} className="mt-4">
+            <div className="form-control">
+              <label className="label" htmlFor="token">
+                <span className="label-text">Personal Access Token</span>
+              </label>
+              <input
+                id="token"
+                type="password"
+                className={`input input-bordered w-full ${error ? 'input-error' : ''}`}
+                value={token}
+                onChange={(e) => setToken(e.target.value)}
+                placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+                required
+                autoFocus
+              />
+              <label className="label">
+                <span className="label-text-alt">
+                  Need a token?{' '}
+                  <a
+                    href="https://github.com/settings/tokens/new?scopes=repo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link link-primary"
+                  >
+                    Create one on GitHub
+                  </a>
+                  {' '}&middot; Required scope: <code className="badge badge-sm badge-ghost">repo</code>
+                </span>
+              </label>
+            </div>
 
-          {error && <div className="alert alert-error">{error}</div>}
-
-          <button
-            type="submit"
-            className="btn btn-primary"
-            disabled={isLoading || !token.trim()}
-            style={{ width: '100%', justifyContent: 'center' }}
-          >
-            {isLoading ? (
-              <>
-                <span className="spinner" style={{ width: 16, height: 16, borderWidth: 2 }} />
-                Authenticating...
-              </>
-            ) : (
-              'Continue'
+            {error && (
+              <div role="alert" className="alert alert-error text-sm mt-2">
+                {error}
+              </div>
             )}
-          </button>
-        </form>
 
-        <div className={styles.info}>
-          <p>Your token is stored locally in your browser and never sent to any server except GitHub's API.</p>
+            <button
+              type="submit"
+              className="btn btn-primary w-full mt-4"
+              disabled={isLoading || !token.trim()}
+            >
+              {isLoading ? (
+                <>
+                  <span className="loading loading-spinner loading-sm" />
+                  Authenticating...
+                </>
+              ) : (
+                'Continue'
+              )}
+            </button>
+          </form>
+
+          <p className="text-xs text-base-content/50 text-center mt-4">
+            Your token is stored locally in your browser and never sent to any
+            server except GitHub's API.
+          </p>
         </div>
       </div>
     </div>

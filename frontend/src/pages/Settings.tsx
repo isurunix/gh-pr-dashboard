@@ -3,7 +3,6 @@ import toast from 'react-hot-toast';
 import { apiService } from '../services/apiService';
 import { useAuthStore } from '../store/authStore';
 import { ImportModal } from '../components/settings/ImportModal';
-import styles from './Settings.module.scss';
 
 export default function Settings() {
   const { token, setToken, clearToken } = useAuthStore();
@@ -54,111 +53,120 @@ export default function Settings() {
   };
 
   return (
-    <div className={styles.page}>
-      <h1 className={styles.pageTitle}>Settings</h1>
+    <div className="flex flex-col gap-6">
+      <h1 className="text-xl font-semibold">Settings</h1>
 
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>GitHub Token</h2>
+      <section className="card bg-base-200">
+        <div className="card-body">
+          <h2 className="card-title text-base">GitHub Token</h2>
 
-        <div className="form-group">
-          <label>Current Token</label>
-          <div className={styles.tokenRow}>
-            <input
-              type={showToken ? 'text' : 'password'}
-              className="input"
-              value={token || ''}
-              readOnly
-              style={{ fontFamily: 'var(--font-mono, monospace)' }}
-            />
-            <button
-              className="btn btn-outline"
-              onClick={() => setShowToken(!showToken)}
-            >
-              {showToken ? 'Hide' : 'Show'}
+          <div className="form-control">
+            <label className="label">
+              <span className="label-text">Current Token</span>
+            </label>
+            <div className="flex gap-2">
+              <input
+                type={showToken ? 'text' : 'password'}
+                className="input input-bordered flex-1 font-mono"
+                value={token || ''}
+                readOnly
+              />
+              <button
+                className="btn btn-outline btn-sm"
+                onClick={() => setShowToken(!showToken)}
+              >
+                {showToken ? 'Hide' : 'Show'}
+              </button>
+            </div>
+          </div>
+
+          <div className="form-control">
+            <label className="label">
+              <span className="label-text">Update Token</span>
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="password"
+                className="input input-bordered flex-1"
+                value={newToken}
+                onChange={(e) => setNewToken(e.target.value)}
+                placeholder="Enter new token"
+              />
+              <button className="btn btn-primary btn-sm" onClick={handleUpdateToken}>
+                Update
+              </button>
+            </div>
+          </div>
+
+          <div className="divider" />
+
+          <div>
+            <button className="btn btn-error btn-sm" onClick={handleClearToken}>
+              Clear Token & Logout
             </button>
+            <p className="text-xs text-base-content/50 mt-2">
+              Removes the token from your browser. You will need to re-authenticate.
+            </p>
           </div>
         </div>
+      </section>
 
-        <div className="form-group">
-          <label>Update Token</label>
-          <div className={styles.tokenRow}>
-            <input
-              type="password"
-              className="input"
-              value={newToken}
-              onChange={(e) => setNewToken(e.target.value)}
-              placeholder="Enter new token"
-            />
-            <button className="btn btn-primary" onClick={handleUpdateToken}>
-              Update
-            </button>
+      <section className="card bg-base-200">
+        <div className="card-body">
+          <h2 className="card-title text-base">API Rate Limit</h2>
+          <div className="flex items-center justify-between">
+            <span className="text-sm">Authenticated limit</span>
+            <span className="text-sm font-mono">5,000 req/hour</span>
           </div>
-        </div>
-
-        <div className={styles.dangerZone}>
-          <button className="btn btn-danger" onClick={handleClearToken}>
-            Clear Token & Logout
-          </button>
-          <p className="form-hint">
-            Removes the token from your browser. You will need to re-authenticate.
+          <p className="text-xs text-base-content/50 mt-1">
+            PR data is fetched directly from GitHub API by your browser.
           </p>
         </div>
       </section>
 
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>API Rate Limit</h2>
-        <div className={styles.infoRow}>
-          <span>Authenticated limit</span>
-          <span className={styles.infoValue}>5,000 req/hour</span>
-        </div>
-        <p className="form-hint" style={{ marginTop: 8 }}>
-          PR data is fetched directly from GitHub API by your browser.
-        </p>
-      </section>
+      <section className="card bg-base-200">
+        <div className="card-body">
+          <h2 className="card-title text-base">Data Management</h2>
 
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Data Management</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <h3 className="text-sm font-medium">Export Boards</h3>
+              <p className="text-xs text-base-content/50 mt-1">
+                Download all boards as a JSON backup file.
+              </p>
+              <button
+                className="btn btn-success btn-sm mt-2"
+                onClick={handleExportBoards}
+                disabled={isExporting}
+              >
+                {isExporting ? 'Exporting...' : 'Export All'}
+              </button>
+            </div>
 
-        <div className={styles.dataActions}>
-          <div>
-            <h3 className={styles.actionLabel}>Export Boards</h3>
-            <p className="form-hint">
-              Download all boards as a JSON backup file.
-            </p>
-            <button
-              className="btn btn-success"
-              onClick={handleExportBoards}
-              disabled={isExporting}
-              style={{ marginTop: 8 }}
-            >
-              {isExporting ? 'Exporting...' : 'Export All'}
-            </button>
-          </div>
-
-          <div>
-            <h3 className={styles.actionLabel}>Import Boards</h3>
-            <p className="form-hint">
-              Restore boards from a previously exported JSON file.
-            </p>
-            <button
-              className="btn btn-primary"
-              onClick={() => setShowImportModal(true)}
-              style={{ marginTop: 8 }}
-            >
-              Import
-            </button>
+            <div>
+              <h3 className="text-sm font-medium">Import Boards</h3>
+              <p className="text-xs text-base-content/50 mt-1">
+                Restore boards from a previously exported JSON file.
+              </p>
+              <button
+                className="btn btn-primary btn-sm mt-2"
+                onClick={() => setShowImportModal(true)}
+              >
+                Import
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>About</h2>
-        <div className={styles.aboutInfo}>
-          <div className={styles.infoRow}>
-            <span>Version</span>
-            <span className={styles.infoValue}>1.0.0</span>
+      <section className="card bg-base-200">
+        <div className="card-body">
+          <h2 className="card-title text-base">About</h2>
+          <div className="flex items-center justify-between">
+            <span className="text-sm">Version</span>
+            <span className="text-sm font-mono">1.0.0</span>
           </div>
-          <p className="form-hint" style={{ marginTop: 8 }}>
+          <p className="text-xs text-base-content/50 mt-1">
             GitHub PR Dashboard — A local app for managing pull request reviews with kanban boards.
           </p>
         </div>

@@ -222,7 +222,7 @@ describe('PRCard', () => {
 
     const { container } = renderPRCard(mockPR, true);
 
-    const card = container.querySelector('[class*="dragging"]');
+    const card = container.querySelector('[data-dragging="true"]');
     expect(card).toBeInTheDocument();
   });
 

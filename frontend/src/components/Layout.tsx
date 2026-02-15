@@ -1,6 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
-import styles from './Layout.module.scss';
 
 export default function Layout() {
   const { user, clearToken } = useAuthStore();
@@ -11,60 +10,50 @@ export default function Layout() {
     navigate('/login');
   };
 
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    `tab ${isActive ? 'tab-active' : ''}`;
+
   return (
-    <div className={styles.layout}>
-      <nav className={styles.navbar}>
-        <div className={styles.navLeft}>
-          <NavLink to="/dashboard" className={styles.brand}>
+    <div className="min-h-screen flex flex-col">
+      <nav className="navbar bg-base-200 border-b border-base-300 px-4 min-h-12">
+        <div className="flex-1">
+          <NavLink to="/dashboard" className="text-base font-bold normal-case">
             GH Dashboard
           </NavLink>
         </div>
 
-        <div className={styles.navCenter}>
-          <NavLink
-            to="/dashboard"
-            className={({ isActive }) =>
-              `${styles.navLink} ${isActive ? styles.active : ''}`
-            }
-          >
-            Dashboard
-          </NavLink>
-          <NavLink
-            to="/boards"
-            className={({ isActive }) =>
-              `${styles.navLink} ${isActive ? styles.active : ''}`
-            }
-          >
-            Boards
-          </NavLink>
-          <NavLink
-            to="/settings"
-            className={({ isActive }) =>
-              `${styles.navLink} ${isActive ? styles.active : ''}`
-            }
-          >
-            Settings
-          </NavLink>
+        <div className="flex-none">
+          <div role="tablist" className="tabs tabs-border">
+            <NavLink to="/dashboard" role="tab" className={linkClass}>
+              Dashboard
+            </NavLink>
+            <NavLink to="/boards" role="tab" className={linkClass}>
+              Boards
+            </NavLink>
+            <NavLink to="/settings" role="tab" className={linkClass}>
+              Settings
+            </NavLink>
+          </div>
         </div>
 
-        <div className={styles.navRight}>
+        <div className="flex-1 justify-end flex items-center gap-3">
           {user && (
-            <div className={styles.userInfo}>
-              <img
-                src={user.avatar_url}
-                alt={user.login}
-                className={styles.avatar}
-              />
-              <span className={styles.username}>{user.login}</span>
+            <div className="flex items-center gap-2">
+              <div className="avatar">
+                <div className="w-6 rounded-full">
+                  <img src={user.avatar_url} alt={user.login} />
+                </div>
+              </div>
+              <span className="text-sm">{user.login}</span>
             </div>
           )}
-          <button onClick={handleLogout} className={styles.logoutBtn}>
+          <button onClick={handleLogout} className="btn btn-ghost btn-sm">
             Logout
           </button>
         </div>
       </nav>
 
-      <main className={styles.main}>
+      <main className="flex-1 p-6 max-w-7xl w-full mx-auto">
         <Outlet />
       </main>
     </div>

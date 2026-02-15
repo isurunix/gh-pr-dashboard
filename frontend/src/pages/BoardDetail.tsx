@@ -8,7 +8,6 @@ import { KanbanBoard } from '../components/kanban/KanbanBoard';
 import { useBoardStore } from '../store/boardStore';
 import type { BoardPullRequest } from '../types';
 import { BoardStatus } from '../types';
-import styles from './BoardDetail.module.scss';
 
 export default function BoardDetail() {
   const { id } = useParams<{ id: string }>();
@@ -77,19 +76,19 @@ export default function BoardDetail() {
 
   if (boardLoading || prsLoading) {
     return (
-      <div className={styles.page}>
-        <div className="skeleton" style={{ height: 32, width: 200 }} />
-        <div className="skeleton" style={{ height: 400, marginTop: 16 }} />
+      <div className="flex flex-col gap-4">
+        <div className="skeleton h-8 w-48" />
+        <div className="skeleton h-96" />
       </div>
     );
   }
 
   if (boardError || !board) {
     return (
-      <div className={styles.page}>
-        <div className="alert alert-error">
-          Board not found.{' '}
-          <button className="btn btn-ghost" onClick={() => navigate('/boards')}>
+      <div className="flex flex-col gap-4">
+        <div role="alert" className="alert alert-error">
+          <span>Board not found.</span>
+          <button className="btn btn-ghost btn-sm" onClick={() => navigate('/boards')}>
             Back to Boards
           </button>
         </div>
@@ -98,11 +97,11 @@ export default function BoardDetail() {
   }
 
   return (
-    <div className={styles.page}>
-      <div className={styles.header}>
-        <div className={styles.headerLeft}>
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
           <button
-            className={styles.backBtn}
+            className="btn btn-ghost btn-sm btn-square"
             onClick={() => navigate('/boards')}
             aria-label="Back"
           >
@@ -111,26 +110,26 @@ export default function BoardDetail() {
             </svg>
           </button>
           <div>
-            <div className={styles.titleRow}>
-              <h1 className={styles.boardTitle}>{board.name}</h1>
+            <div className="flex items-center gap-2">
+              <h1 className="text-lg font-semibold">{board.name}</h1>
               {board.color && (
                 <span
-                  className={styles.dot}
+                  className="w-2.5 h-2.5 rounded-full"
                   style={{ background: board.color }}
                 />
               )}
-              <span className={styles.prCount}>
+              <span className="badge badge-sm badge-ghost">
                 {pullRequests.length} {pullRequests.length === 1 ? 'PR' : 'PRs'}
               </span>
             </div>
             {board.description && (
-              <p className={styles.boardDesc}>{board.description}</p>
+              <p className="text-sm text-base-content/50">{board.description}</p>
             )}
           </div>
         </div>
-        <div className={styles.actions}>
+        <div className="flex gap-2">
           <button
-            className="btn btn-primary"
+            className="btn btn-primary btn-sm"
             onClick={() => setShowAddPRModal(true)}
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
@@ -139,22 +138,21 @@ export default function BoardDetail() {
             Add PR
           </button>
           <button
-            className="btn btn-outline"
+            className="btn btn-outline btn-sm"
             onClick={() => setShowEditModal(true)}
           >
             Edit
           </button>
           <button
-            className="btn btn-outline"
+            className="btn btn-outline btn-error btn-sm"
             onClick={() => setShowDeleteDialog(true)}
-            style={{ color: '#f85149', borderColor: 'rgba(248,81,73,0.4)' }}
           >
             Delete
           </button>
         </div>
       </div>
 
-      <div className={styles.kanbanWrapper}>
+      <div className="overflow-x-auto -mx-6 px-6">
         <KanbanBoard
           pullRequests={pullRequests}
           onUpdatePRStatus={handleUpdatePRStatus}

@@ -1,5 +1,3 @@
-import styles from './MetricCard.module.scss';
-
 interface MetricCardProps {
   label: string;
   value: number | string;
@@ -8,11 +6,11 @@ interface MetricCardProps {
 
 export function MetricCard({ label, value, color }: MetricCardProps) {
   return (
-    <div className={styles.card}>
-      <span className={styles.label}>{label}</span>
-      <span className={styles.value} style={color ? { color } : undefined}>
+    <div className="stat bg-base-200 rounded-lg p-4">
+      <div className="stat-title text-xs">{label}</div>
+      <div className={`stat-value text-2xl ${color ? `text-${color}` : ''}`}>
         {value}
-      </span>
+      </div>
     </div>
   );
 }

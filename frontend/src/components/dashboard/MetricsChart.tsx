@@ -12,7 +12,6 @@ import {
   YAxis,
 } from 'recharts';
 import type { StatusCount } from '../../types';
-import styles from './MetricsChart.module.scss';
 
 interface MetricsChartProps {
   data: StatusCount[];
@@ -50,8 +49,8 @@ export function MetricsChart({ data, type = 'bar', title }: MetricsChartProps) {
   }));
 
   return (
-    <div className={styles.card}>
-      {title && <h3 className={styles.title}>{title}</h3>}
+    <div className="card bg-base-200 p-4">
+      {title && <h3 className="text-sm font-semibold mb-3">{title}</h3>}
       <ResponsiveContainer width="100%" height={240}>
         {type === 'pie' ? (
           <PieChart>

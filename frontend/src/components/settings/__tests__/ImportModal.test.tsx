@@ -78,11 +78,11 @@ describe('ImportModal', () => {
     expect(screen.getByText('Select JSON File')).toBeInTheDocument();
   });
 
-  it('renders in a modal overlay', () => {
+  it('renders in a modal dialog', () => {
     const { container } = renderImportModal();
 
-    // Modal should have overlay/backdrop
-    const overlay = container.querySelector('.modal-overlay');
-    expect(overlay).toBeInTheDocument();
+    // Modal should use daisyUI dialog.modal
+    const modal = container.querySelector('dialog.modal');
+    expect(modal).toBeInTheDocument();
   });
 });

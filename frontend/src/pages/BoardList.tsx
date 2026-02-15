@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { CreateBoardModal } from '../components/boards/CreateBoardModal';
 import { useBoards } from '../hooks/useBoards';
 import type { Board } from '../types';
-import styles from './BoardList.module.scss';
 
 const BOARD_COLORS: Record<string, string> = {
   gray: '#8b949e',
@@ -21,13 +20,13 @@ export default function BoardList() {
 
   if (loading) {
     return (
-      <div className={styles.page}>
-        <div className={styles.header}>
-          <h1 className={styles.pageTitle}>Boards</h1>
+      <div className="flex flex-col gap-5">
+        <div className="flex items-center justify-between">
+          <h1 className="text-xl font-semibold">Boards</h1>
         </div>
-        <div className={styles.grid}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="skeleton" style={{ height: 100 }} />
+            <div key={i} className="skeleton h-24 rounded-lg" />
           ))}
         </div>
       </div>
@@ -36,8 +35,8 @@ export default function BoardList() {
 
   if (error) {
     return (
-      <div className={styles.page}>
-        <div className="alert alert-error">
+      <div className="flex flex-col gap-5">
+        <div role="alert" className="alert alert-error">
           Error loading boards: {error.message || 'Unknown error'}
         </div>
       </div>
@@ -45,11 +44,11 @@ export default function BoardList() {
   }
 
   return (
-    <div className={styles.page}>
-      <div className={styles.header}>
-        <h1 className={styles.pageTitle}>Boards</h1>
+    <div className="flex flex-col gap-5">
+      <div className="flex items-center justify-between">
+        <h1 className="text-xl font-semibold">Boards</h1>
         <button
-          className="btn btn-primary"
+          className="btn btn-primary btn-sm"
           onClick={() => setShowCreateModal(true)}
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
@@ -60,44 +59,48 @@ export default function BoardList() {
       </div>
 
       {boards.length === 0 ? (
-        <div className={styles.empty}>
-          <p>No boards yet. Create one to start tracking PRs.</p>
+        <div className="text-center py-12 text-base-content/50 text-sm">
+          <p className="mb-4">No boards yet. Create one to start tracking PRs.</p>
           <button
-            className="btn btn-primary"
+            className="btn btn-primary btn-sm"
             onClick={() => setShowCreateModal(true)}
           >
             Create Board
           </button>
         </div>
       ) : (
-        <div className={styles.grid}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {boards.map((board: Board) => (
             <button
               key={board.id}
-              className={styles.boardCard}
+              className="card bg-base-200 hover:bg-base-300 transition-colors cursor-pointer text-left"
               onClick={() => navigate(`/boards/${board.id}`)}
             >
-              <div className={styles.cardHeader}>
-                <span
-                  className={styles.dot}
-                  style={{
-                    background:
-                      BOARD_COLORS[board.color || ''] || board.color || '#58a6ff',
-                  }}
-                />
-                <h3 className={styles.boardName}>{board.name}</h3>
-              </div>
-              {board.description && (
-                <p className={styles.boardDesc}>{board.description}</p>
-              )}
-              <div className={styles.cardFooter}>
-                <span>
-                  {('pullRequestCount' in board
-                    ? board.pullRequestCount
-                    : 0) as number}{' '}
-                  PRs
-                </span>
-                <span>{new Date(board.updatedAt).toLocaleDateString()}</span>
+              <div className="card-body p-4 gap-2">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="w-3 h-3 rounded-full shrink-0"
+                    style={{
+                      background:
+                        BOARD_COLORS[board.color || ''] || board.color || '#58a6ff',
+                    }}
+                  />
+                  <h3 className="font-medium truncate">{board.name}</h3>
+                </div>
+                {board.description && (
+                  <p className="text-sm text-base-content/50 truncate">
+                    {board.description}
+                  </p>
+                )}
+                <div className="flex items-center justify-between text-xs text-base-content/40 mt-1">
+                  <span>
+                    {('pullRequestCount' in board
+                      ? board.pullRequestCount
+                      : 0) as number}{' '}
+                    PRs
+                  </span>
+                  <span>{new Date(board.updatedAt).toLocaleDateString()}</span>
+                </div>
               </div>
             </button>
           ))}

@@ -91,7 +91,7 @@ describe('AuthGuard', () => {
       </MemoryRouter>
     );
 
-    expect(container.querySelector('.spinner')).toBeInTheDocument();
+    expect(container.querySelector('.loading')).toBeInTheDocument();
     expect(screen.queryByText('Protected Content')).not.toBeInTheDocument();
   });
 });

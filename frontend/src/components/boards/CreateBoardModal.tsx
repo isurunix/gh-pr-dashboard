@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useBoardStore } from '../../store/boardStore';
 import type { CreateBoardRequest } from '../../types';
-import styles from './BoardModals.module.scss';
 
 interface CreateBoardModalProps {
   isOpen: boolean;
@@ -64,23 +63,36 @@ export function CreateBoardModal({ isOpen, onClose }: CreateBoardModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="modal-overlay" onClick={handleClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <h2>Create Board</h2>
-          <button className="modal-close" onClick={handleClose}>
-            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+    <dialog className="modal modal-open" onClick={handleClose}>
+      <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="font-bold text-lg">Create Board</h3>
+          <button
+            className="btn btn-sm btn-circle btn-ghost"
+            onClick={handleClose}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+            >
               <path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z" />
             </svg>
           </button>
         </div>
+
         <form onSubmit={handleSubmit}>
-          <div className="modal-body">
-            <div className="form-group">
-              <label>Name *</label>
+          <div className="flex flex-col gap-4">
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text">Name *</span>
+              </label>
               <input
                 type="text"
-                className={`input ${errors.name ? 'has-error' : ''}`}
+                className={`input input-bordered w-full ${
+                  errors.name ? 'input-error' : ''
+                }`}
                 value={formData.name}
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
@@ -88,34 +100,55 @@ export function CreateBoardModal({ isOpen, onClose }: CreateBoardModalProps) {
                 placeholder="My Sprint Board"
                 autoFocus
               />
-              {errors.name && <p className="form-error">{errors.name}</p>}
+              {errors.name && (
+                <label className="label">
+                  <span className="label-text-alt text-error">
+                    {errors.name}
+                  </span>
+                </label>
+              )}
             </div>
 
-            <div className="form-group">
-              <label>Description</label>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text">Description</span>
+              </label>
               <textarea
-                className={`input ${errors.description ? 'has-error' : ''}`}
+                className={`textarea textarea-bordered w-full ${
+                  errors.description ? 'textarea-error' : ''
+                }`}
                 rows={3}
                 value={formData.description}
                 onChange={(e) =>
-                  setFormData({ ...formData, description: e.target.value })
+                  setFormData({
+                    ...formData,
+                    description: e.target.value,
+                  })
                 }
                 placeholder="Track PRs for current sprint..."
               />
               {errors.description && (
-                <p className="form-error">{errors.description}</p>
+                <label className="label">
+                  <span className="label-text-alt text-error">
+                    {errors.description}
+                  </span>
+                </label>
               )}
             </div>
 
-            <div className="form-group">
-              <label>Color</label>
-              <div className={styles.colorPicker}>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text">Color</span>
+              </label>
+              <div className="flex gap-2">
                 {BOARD_COLORS.map((c) => (
                   <button
                     key={c.value}
                     type="button"
-                    className={`${styles.colorSwatch} ${
-                      formData.color === c.value ? styles.colorSelected : ''
+                    className={`w-8 h-8 rounded-full border-2 transition-all ${
+                      formData.color === c.value
+                        ? 'border-white scale-110'
+                        : 'border-transparent hover:scale-105'
                     }`}
                     style={{ background: c.hex }}
                     onClick={() =>
@@ -128,11 +161,18 @@ export function CreateBoardModal({ isOpen, onClose }: CreateBoardModalProps) {
             </div>
 
             {errors.submit && (
-              <div className="alert alert-error">{errors.submit}</div>
+              <div className="alert alert-error text-sm">
+                {errors.submit}
+              </div>
             )}
           </div>
-          <div className="modal-footer">
-            <button type="button" className="btn btn-ghost" onClick={handleClose}>
+
+          <div className="modal-action">
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={handleClose}
+            >
               Cancel
             </button>
             <button
@@ -140,11 +180,21 @@ export function CreateBoardModal({ isOpen, onClose }: CreateBoardModalProps) {
               className="btn btn-primary"
               disabled={createMutation.isPending}
             >
-              {createMutation.isPending ? 'Creating...' : 'Create'}
+              {createMutation.isPending ? (
+                <>
+                  <span className="loading loading-spinner loading-xs" />
+                  Creating...
+                </>
+              ) : (
+                'Create'
+              )}
             </button>
           </div>
         </form>
       </div>
-    </div>
+      <form method="dialog" className="modal-backdrop">
+        <button onClick={handleClose}>close</button>
+      </form>
+    </dialog>
   );
 }

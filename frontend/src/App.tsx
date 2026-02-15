@@ -13,8 +13,8 @@ const Settings = lazy(() => import('./pages/Settings'));
 
 function LoadingFallback() {
   return (
-    <div className="center-page">
-      <div className="spinner spinner--lg" />
+    <div className="flex items-center justify-center min-h-screen">
+      <span className="loading loading-spinner loading-lg" />
     </div>
   );
 }
@@ -33,18 +33,18 @@ function App() {
         toastOptions={{
           duration: 3000,
           style: {
-            background: '#161b22',
-            color: '#e6edf3',
-            border: '1px solid #30363d',
+            background: 'oklch(var(--b2))',
+            color: 'oklch(var(--bc))',
+            border: '1px solid oklch(var(--b3))',
             fontSize: '13px',
           },
           success: {
             duration: 3000,
-            iconTheme: { primary: '#3fb950', secondary: '#fff' },
+            iconTheme: { primary: 'oklch(var(--su))', secondary: '#fff' },
           },
           error: {
             duration: 4000,
-            iconTheme: { primary: '#f85149', secondary: '#fff' },
+            iconTheme: { primary: 'oklch(var(--er))', secondary: '#fff' },
           },
         }}
       />

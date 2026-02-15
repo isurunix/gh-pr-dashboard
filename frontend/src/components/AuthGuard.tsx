@@ -6,8 +6,8 @@ export function AuthGuard() {
 
   if (isLoading) {
     return (
-      <div className="center-page">
-        <div className="spinner spinner--lg" />
+      <div className="flex items-center justify-center min-h-screen">
+        <span className="loading loading-spinner loading-lg" />
       </div>
     );
   }

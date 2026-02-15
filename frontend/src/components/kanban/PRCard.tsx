@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { githubService } from '../../services/githubService';
 import type { BoardPullRequest, GitHubPullRequest } from '../../types';
-import styles from './PRCard.module.scss';
 
 interface PRCardProps {
   pr: BoardPullRequest;
@@ -20,18 +19,18 @@ export function PRCard({ pr, isDragging }: PRCardProps) {
 
   if (isLoading) {
     return (
-      <div className={`${styles.card} ${isDragging ? styles.dragging : ''}`}>
-        <div className="skeleton" style={{ height: 14, width: '75%' }} />
-        <div className="skeleton" style={{ height: 12, width: '50%', marginTop: 8 }} />
+      <div className={`card bg-base-100 p-3 ${isDragging ? 'opacity-50' : ''}`} data-dragging={isDragging}>
+        <div className="skeleton h-3.5 w-3/4" />
+        <div className="skeleton h-3 w-1/2 mt-2" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className={`${styles.card} ${styles.cardError} ${isDragging ? styles.dragging : ''}`}>
-        <span className={styles.errorText}>Failed to load PR #{pr.prNumber}</span>
-        <span className={styles.repo}>{pr.repository}</span>
+      <div className={`card bg-base-100 border-error/30 border p-3 ${isDragging ? 'opacity-50' : ''}`} data-dragging={isDragging}>
+        <span className="text-error text-xs">Failed to load PR #{pr.prNumber}</span>
+        <span className="text-base-content/50 text-xs">{pr.repository}</span>
       </div>
     );
   }
@@ -39,24 +38,26 @@ export function PRCard({ pr, isDragging }: PRCardProps) {
   if (!ghPR) return null;
 
   return (
-    <div className={`${styles.card} ${isDragging ? styles.dragging : ''}`}>
-      <div className={styles.cardTop}>
-        <h4 className={styles.prTitle}>{ghPR.title}</h4>
-        {ghPR.draft && <span className={styles.draftBadge}>Draft</span>}
+    <div className={`card bg-base-100 p-3 gap-1.5 ${isDragging ? 'opacity-50' : ''}`} data-dragging={isDragging}>
+      <div className="flex items-start justify-between gap-2">
+        <h4 className="text-sm font-medium leading-snug">{ghPR.title}</h4>
+        {ghPR.draft && (
+          <span className="badge badge-sm badge-outline shrink-0">Draft</span>
+        )}
       </div>
 
-      <div className={styles.meta}>
+      <div className="flex items-center gap-1 text-xs text-base-content/50">
         <span>#{ghPR.number}</span>
-        <span className={styles.separator}>&middot;</span>
+        <span>&middot;</span>
         <span>{pr.repository}</span>
       </div>
 
       {ghPR.labels.length > 0 && (
-        <div className={styles.labels}>
+        <div className="flex flex-wrap gap-1">
           {ghPR.labels.slice(0, 3).map((label) => (
             <span
               key={label.id}
-              className={styles.label}
+              className="badge badge-xs border"
               style={{
                 background: `#${label.color}18`,
                 color: `#${label.color}`,
@@ -67,29 +68,29 @@ export function PRCard({ pr, isDragging }: PRCardProps) {
             </span>
           ))}
           {ghPR.labels.length > 3 && (
-            <span className={styles.moreLabels}>+{ghPR.labels.length - 3}</span>
+            <span className="text-xs text-base-content/40">+{ghPR.labels.length - 3}</span>
           )}
         </div>
       )}
 
-      <div className={styles.footer}>
-        <div className={styles.author}>
-          <img
-            src={ghPR.user.avatar_url}
-            alt={ghPR.user.login}
-            className={styles.authorAvatar}
-          />
+      <div className="flex items-center justify-between text-xs text-base-content/50">
+        <div className="flex items-center gap-1.5">
+          <div className="avatar">
+            <div className="w-4 rounded-full">
+              <img src={ghPR.user.avatar_url} alt={ghPR.user.login} />
+            </div>
+          </div>
           <span>{ghPR.user.login}</span>
         </div>
-        <div className={styles.stats}>
+        <div>
           {ghPR.comments > 0 && <span>{ghPR.comments} comments</span>}
         </div>
       </div>
 
-      <div className={styles.branches}>
-        <code>{ghPR.head.ref}</code>
-        <span className={styles.arrow}>&rarr;</span>
-        <code>{ghPR.base.ref}</code>
+      <div className="flex items-center gap-1 text-xs text-base-content/40">
+        <code className="bg-base-200 px-1 rounded text-xs">{ghPR.head.ref}</code>
+        <span>&rarr;</span>
+        <code className="bg-base-200 px-1 rounded text-xs">{ghPR.base.ref}</code>
       </div>
     </div>
   );

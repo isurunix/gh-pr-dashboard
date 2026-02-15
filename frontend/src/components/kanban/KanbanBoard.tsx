@@ -11,7 +11,6 @@ import { useMemo, useState } from 'react';
 import { BoardStatus, type BoardPullRequest } from '../../types';
 import { KanbanColumn } from './KanbanColumn';
 import { PRCard } from './PRCard';
-import styles from './KanbanBoard.module.scss';
 
 interface KanbanBoardProps {
   pullRequests: BoardPullRequest[];
@@ -76,7 +75,7 @@ export function KanbanBoard({ pullRequests, onUpdatePRStatus }: KanbanBoardProps
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
     >
-      <div className={styles.board}>
+      <div className="flex gap-4 min-w-max">
         {columns.map((col) => (
           <KanbanColumn
             key={col.status}
@@ -89,7 +88,7 @@ export function KanbanBoard({ pullRequests, onUpdatePRStatus }: KanbanBoardProps
 
       <DragOverlay>
         {activePR ? (
-          <div className={styles.dragOverlay}>
+          <div className="rotate-2 opacity-90">
             <PRCard pr={activePR} isDragging />
           </div>
         ) : null}

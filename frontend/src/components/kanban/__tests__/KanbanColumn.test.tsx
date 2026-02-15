@@ -97,8 +97,8 @@ describe('KanbanColumn', () => {
       <KanbanColumn status={BoardStatus.TODO} title="To Do" prs={[]} />
     );
 
-    // The drop zone should have the "over" modifier class
-    const dropZone = container.querySelector('[class*="dropZoneOver"]');
+    // The drop zone should have the data-over attribute
+    const dropZone = container.querySelector('[data-over="true"]');
     expect(dropZone).toBeInTheDocument();
   });
 
@@ -107,7 +107,7 @@ describe('KanbanColumn', () => {
       <KanbanColumn status={BoardStatus.TODO} title="To Do" prs={mockPRs} />
     );
 
-    const statusDot = container.querySelector('[class*="statusDot"]');
+    const statusDot = container.querySelector('[data-testid="status-dot"]');
     expect(statusDot).toBeInTheDocument();
     expect(statusDot).toHaveStyle({ background: '#8b949e' });
   });
@@ -121,7 +121,7 @@ describe('KanbanColumn', () => {
       />
     );
 
-    const statusDot = container.querySelector('[class*="statusDot"]');
+    const statusDot = container.querySelector('[data-testid="status-dot"]');
     expect(statusDot).toBeInTheDocument();
     expect(statusDot).toHaveStyle({ background: '#58a6ff' });
   });
@@ -131,7 +131,7 @@ describe('KanbanColumn', () => {
       <KanbanColumn status={BoardStatus.IN_REVIEW} title="In Review" prs={[]} />
     );
 
-    const statusDot = container.querySelector('[class*="statusDot"]');
+    const statusDot = container.querySelector('[data-testid="status-dot"]');
     expect(statusDot).toBeInTheDocument();
     expect(statusDot).toHaveStyle({ background: '#d29922' });
   });
@@ -141,7 +141,7 @@ describe('KanbanColumn', () => {
       <KanbanColumn status={BoardStatus.DONE} title="Done" prs={[]} />
     );
 
-    const statusDot = container.querySelector('[class*="statusDot"]');
+    const statusDot = container.querySelector('[data-testid="status-dot"]');
     expect(statusDot).toBeInTheDocument();
     expect(statusDot).toHaveStyle({ background: '#3fb950' });
   });
