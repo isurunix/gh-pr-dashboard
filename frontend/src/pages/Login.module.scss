@@ -1,0 +1,52 @@
+@use '../styles/variables' as *;
+
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: $space-4;
+}
+
+.card {
+  background: $bg-secondary;
+  border: 1px solid $border-default;
+  border-radius: $radius-lg;
+  padding: $space-8;
+  width: 100%;
+  max-width: 400px;
+}
+
+.title {
+  font-family: $font-mono;
+  font-size: $font-lg;
+  font-weight: $font-weight-bold;
+  color: $text-primary;
+  margin-bottom: $space-1;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: $font-sm;
+  color: $text-secondary;
+  text-align: center;
+  margin-bottom: $space-6;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.info {
+  margin-top: $space-5;
+  padding-top: $space-4;
+  border-top: 1px solid $border-default;
+
+  p {
+    font-size: $font-xs;
+    color: $text-muted;
+    line-height: 1.5;
+  }
+}

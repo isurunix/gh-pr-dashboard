@@ -97,20 +97,22 @@ describe('KanbanColumn', () => {
       <KanbanColumn status={BoardStatus.TODO} title="To Do" prs={[]} />
     );
 
-    const column = container.querySelector('.bg-blue-50');
-    expect(column).toBeInTheDocument();
+    // The drop zone should have the "over" modifier class
+    const dropZone = container.querySelector('[class*="dropZoneOver"]');
+    expect(dropZone).toBeInTheDocument();
   });
 
-  it('should have correct status color for TODO', () => {
+  it('should render status dot with correct color for TODO', () => {
     const { container } = render(
       <KanbanColumn status={BoardStatus.TODO} title="To Do" prs={mockPRs} />
     );
 
-    const badge = container.querySelector('.bg-gray-100');
-    expect(badge).toBeInTheDocument();
+    const statusDot = container.querySelector('[class*="statusDot"]');
+    expect(statusDot).toBeInTheDocument();
+    expect(statusDot).toHaveStyle({ background: '#8b949e' });
   });
 
-  it('should have correct status color for IN_PROGRESS', () => {
+  it('should render status dot with correct color for IN_PROGRESS', () => {
     const { container } = render(
       <KanbanColumn
         status={BoardStatus.IN_PROGRESS}
@@ -119,33 +121,28 @@ describe('KanbanColumn', () => {
       />
     );
 
-    const badge = container.querySelector('.bg-blue-100');
-    expect(badge).toBeInTheDocument();
+    const statusDot = container.querySelector('[class*="statusDot"]');
+    expect(statusDot).toBeInTheDocument();
+    expect(statusDot).toHaveStyle({ background: '#58a6ff' });
   });
 
-  it('should have correct status color for IN_REVIEW', () => {
+  it('should render status dot with correct color for IN_REVIEW', () => {
     const { container } = render(
       <KanbanColumn status={BoardStatus.IN_REVIEW} title="In Review" prs={[]} />
     );
 
-    const badge = container.querySelector('.bg-yellow-100');
-    expect(badge).toBeInTheDocument();
+    const statusDot = container.querySelector('[class*="statusDot"]');
+    expect(statusDot).toBeInTheDocument();
+    expect(statusDot).toHaveStyle({ background: '#d29922' });
   });
 
-  it('should have correct status color for DONE', () => {
+  it('should render status dot with correct color for DONE', () => {
     const { container } = render(
       <KanbanColumn status={BoardStatus.DONE} title="Done" prs={[]} />
     );
 
-    const badge = container.querySelector('.bg-green-100');
-    expect(badge).toBeInTheDocument();
-  });
-
-  it('should render Add PR button', () => {
-    render(
-      <KanbanColumn status={BoardStatus.TODO} title="To Do" prs={[]} />
-    );
-
-    expect(screen.getByText('Add PR')).toBeInTheDocument();
+    const statusDot = container.querySelector('[class*="statusDot"]');
+    expect(statusDot).toBeInTheDocument();
+    expect(statusDot).toHaveStyle({ background: '#3fb950' });
   });
 });

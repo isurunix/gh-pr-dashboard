@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { apiService } from '../services/apiService';
 import { useAuthStore } from '../store/authStore';
 import { ImportModal } from '../components/settings/ImportModal';
+import styles from './Settings.module.scss';
 
 export default function Settings() {
   const { token, setToken, clearToken } = useAuthStore();
@@ -22,7 +23,7 @@ export default function Settings() {
   };
 
   const handleClearToken = () => {
-    if (confirm('Are you sure you want to clear your GitHub token? You will need to log in again.')) {
+    if (confirm('Are you sure? You will need to log in again.')) {
       clearToken();
       toast.success('Token cleared');
     }
@@ -32,9 +33,9 @@ export default function Settings() {
     try {
       setIsExporting(true);
       const data = await apiService.exportAllBoards();
-      
-      // Create a Blob and download it
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(data, null, 2)], {
+        type: 'application/json',
+      });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -43,8 +44,7 @@ export default function Settings() {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      
-      toast.success('Boards exported successfully');
+      toast.success('Boards exported');
     } catch (error) {
       toast.error('Failed to export boards');
       console.error('Export error:', error);
@@ -54,135 +54,116 @@ export default function Settings() {
   };
 
   return (
-    <div className="px-4 py-6 sm:px-0 max-w-4xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Settings</h1>
+    <div className={styles.page}>
+      <h1 className={styles.pageTitle}>Settings</h1>
 
-      {/* GitHub PAT Section */}
-      <div className="bg-white shadow rounded-lg p-6 mb-6">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">GitHub Personal Access Token</h2>
-        
-        <div className="space-y-4">
-          {/* Current Token */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Current Token
-            </label>
-            <div className="flex items-center gap-2">
-              <input
-                type={showToken ? 'text' : 'password'}
-                value={token || ''}
-                readOnly
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-lg bg-gray-50 font-mono text-sm"
-              />
-              <button
-                onClick={() => setShowToken(!showToken)}
-                className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
-              >
-                {showToken ? 'Hide' : 'Show'}
-              </button>
-            </div>
-          </div>
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>GitHub Token</h2>
 
-          {/* Update Token */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Update Token
-            </label>
-            <div className="flex items-center gap-2">
-              <input
-                type="password"
-                value={newToken}
-                onChange={(e) => setNewToken(e.target.value)}
-                placeholder="Enter new token"
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              />
-              <button
-                onClick={handleUpdateToken}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-              >
-                Update
-              </button>
-            </div>
-          </div>
-
-          {/* Clear Token */}
-          <div className="pt-4 border-t">
+        <div className="form-group">
+          <label>Current Token</label>
+          <div className={styles.tokenRow}>
+            <input
+              type={showToken ? 'text' : 'password'}
+              className="input"
+              value={token || ''}
+              readOnly
+              style={{ fontFamily: 'var(--font-mono, monospace)' }}
+            />
             <button
-              onClick={handleClearToken}
-              className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
+              className="btn btn-outline"
+              onClick={() => setShowToken(!showToken)}
             >
-              Clear Token
+              {showToken ? 'Hide' : 'Show'}
             </button>
-            <p className="mt-2 text-sm text-gray-500">
-              This will log you out and clear the stored token from your browser.
-            </p>
           </div>
         </div>
-      </div>
 
-      {/* GitHub API Rate Limit Section */}
-      <div className="bg-white shadow rounded-lg p-6 mb-6">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">GitHub API Rate Limit</h2>
-        <div className="space-y-3">
-          <div className="flex justify-between items-center">
-            <span className="text-sm text-gray-600">Rate Limit:</span>
-            <span className="text-sm font-medium text-gray-900">5,000 requests/hour</span>
+        <div className="form-group">
+          <label>Update Token</label>
+          <div className={styles.tokenRow}>
+            <input
+              type="password"
+              className="input"
+              value={newToken}
+              onChange={(e) => setNewToken(e.target.value)}
+              placeholder="Enter new token"
+            />
+            <button className="btn btn-primary" onClick={handleUpdateToken}>
+              Update
+            </button>
           </div>
-          <p className="text-xs text-gray-500">
-            GitHub API allows 5,000 authenticated requests per hour. The app fetches PR data in real-time from GitHub.
+        </div>
+
+        <div className={styles.dangerZone}>
+          <button className="btn btn-danger" onClick={handleClearToken}>
+            Clear Token & Logout
+          </button>
+          <p className="form-hint">
+            Removes the token from your browser. You will need to re-authenticate.
           </p>
         </div>
-      </div>
+      </section>
 
-      {/* Data Management Section */}
-      <div className="bg-white shadow rounded-lg p-6 mb-6">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">Data Management</h2>
-        
-        <div className="space-y-4">
-          {/* Export */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>API Rate Limit</h2>
+        <div className={styles.infoRow}>
+          <span>Authenticated limit</span>
+          <span className={styles.infoValue}>5,000 req/hour</span>
+        </div>
+        <p className="form-hint" style={{ marginTop: 8 }}>
+          PR data is fetched directly from GitHub API by your browser.
+        </p>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Data Management</h2>
+
+        <div className={styles.dataActions}>
           <div>
-            <h3 className="text-sm font-medium text-gray-700 mb-2">Export Boards</h3>
-            <p className="text-sm text-gray-500 mb-3">
-              Export all your boards and their configurations to a JSON file for backup.
+            <h3 className={styles.actionLabel}>Export Boards</h3>
+            <p className="form-hint">
+              Download all boards as a JSON backup file.
             </p>
             <button
+              className="btn btn-success"
               onClick={handleExportBoards}
               disabled={isExporting}
-              className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{ marginTop: 8 }}
             >
-              {isExporting ? 'Exporting...' : 'Export All Boards'}
+              {isExporting ? 'Exporting...' : 'Export All'}
             </button>
           </div>
 
-          {/* Import */}
-          <div className="pt-4 border-t">
-            <h3 className="text-sm font-medium text-gray-700 mb-2">Import Boards</h3>
-            <p className="text-sm text-gray-500 mb-3">
-              Import boards from a previously exported JSON file.
+          <div>
+            <h3 className={styles.actionLabel}>Import Boards</h3>
+            <p className="form-hint">
+              Restore boards from a previously exported JSON file.
             </p>
             <button
+              className="btn btn-primary"
               onClick={() => setShowImportModal(true)}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+              style={{ marginTop: 8 }}
             >
-              Import Boards
+              Import
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* About Section */}
-      <div className="bg-white shadow rounded-lg p-6">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">About</h2>
-        <div className="space-y-2 text-sm text-gray-600">
-          <p><strong>Version:</strong> 1.0.0</p>
-          <p><strong>Backend API:</strong> {import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'}</p>
-          <p className="pt-2 text-xs text-gray-500">
-            GitHub PR Dashboard - A single-user local application for managing pull request reviews with customizable kanban boards.
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>About</h2>
+        <div className={styles.aboutInfo}>
+          <div className={styles.infoRow}>
+            <span>Version</span>
+            <span className={styles.infoValue}>1.0.0</span>
+          </div>
+          <p className="form-hint" style={{ marginTop: 8 }}>
+            GitHub PR Dashboard — A local app for managing pull request reviews with kanban boards.
           </p>
         </div>
-      </div>
+      </section>
 
-      {/* Import Modal */}
       <ImportModal isOpen={showImportModal} onClose={() => setShowImportModal(false)} />
     </div>
   );

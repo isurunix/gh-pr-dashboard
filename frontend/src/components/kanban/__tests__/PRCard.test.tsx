@@ -108,7 +108,7 @@ describe('PRCard', () => {
 
     const { container } = renderPRCard(mockPR);
 
-    expect(container.querySelector('.animate-pulse')).toBeInTheDocument();
+    expect(container.querySelector('.skeleton')).toBeInTheDocument();
   });
 
   it('should render error state', () => {
@@ -222,7 +222,7 @@ describe('PRCard', () => {
 
     const { container } = renderPRCard(mockPR, true);
 
-    const card = container.querySelector('.opacity-50');
+    const card = container.querySelector('[class*="dragging"]');
     expect(card).toBeInTheDocument();
   });
 

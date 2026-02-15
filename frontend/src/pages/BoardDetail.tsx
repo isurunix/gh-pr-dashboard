@@ -1,4 +1,3 @@
-import { PencilIcon, PlusIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -9,6 +8,7 @@ import { KanbanBoard } from '../components/kanban/KanbanBoard';
 import { useBoardStore } from '../store/boardStore';
 import type { BoardPullRequest } from '../types';
 import { BoardStatus } from '../types';
+import styles from './BoardDetail.module.scss';
 
 export default function BoardDetail() {
   const { id } = useParams<{ id: string }>();
@@ -21,33 +21,33 @@ export default function BoardDetail() {
 
   const boardId = parseInt(id || '0');
 
-  // Fetch board details
-  const { data: board, isLoading: boardLoading, error: boardError } = useQuery({
+  const {
+    data: board,
+    isLoading: boardLoading,
+    error: boardError,
+  } = useQuery({
     queryKey: ['board', boardId],
-    queryFn: () => fetchBoard(boardId).then(() => useBoardStore.getState().currentBoard),
+    queryFn: () =>
+      fetchBoard(boardId).then(() => useBoardStore.getState().currentBoard),
     enabled: !!boardId,
   });
 
-  // Fetch board PRs
   const { data: pullRequests = [], isLoading: prsLoading } = useQuery({
     queryKey: ['boardPRs', boardId],
     queryFn: () => fetchBoardPRs(boardId),
     enabled: !!boardId,
-    refetchInterval: 30000, // Refresh every 30 seconds
+    refetchInterval: 30000,
   });
 
-  // Mutation for updating PR status with optimistic updates
   const updateStatusMutation = useMutation({
     mutationFn: ({ prId, newStatus }: { prId: number; newStatus: BoardStatus }) =>
       updatePRStatusById(boardId, prId, newStatus),
     onMutate: async ({ prId, newStatus }) => {
-      // Cancel any outgoing refetches
       await queryClient.cancelQueries({ queryKey: ['boardPRs', boardId] });
-
-      // Snapshot the previous value
-      const previousPRs = queryClient.getQueryData<BoardPullRequest[]>(['boardPRs', boardId]);
-
-      // Optimistically update to the new value
+      const previousPRs = queryClient.getQueryData<BoardPullRequest[]>([
+        'boardPRs',
+        boardId,
+      ]);
       if (previousPRs) {
         queryClient.setQueryData<BoardPullRequest[]>(
           ['boardPRs', boardId],
@@ -56,47 +56,40 @@ export default function BoardDetail() {
           )
         );
       }
-
-      // Return context with the previous value
       return { previousPRs };
     },
     onError: (_err, _variables, context) => {
-      // Rollback to the previous value on error
       if (context?.previousPRs) {
         queryClient.setQueryData(['boardPRs', boardId], context.previousPRs);
       }
     },
     onSettled: () => {
-      // Always refetch after error or success
       queryClient.invalidateQueries({ queryKey: ['boardPRs', boardId] });
     },
   });
 
-  const handleUpdatePRStatus = async (prId: number, newStatus: BoardStatus) => {
+  const handleUpdatePRStatus = async (
+    prId: number,
+    newStatus: BoardStatus
+  ) => {
     await updateStatusMutation.mutateAsync({ prId, newStatus });
   };
 
   if (boardLoading || prsLoading) {
     return (
-      <div className="px-4 py-6 sm:px-0">
-        <div className="animate-pulse">
-          <div className="h-8 bg-gray-200 rounded w-1/4 mb-6"></div>
-          <div className="h-64 bg-gray-200 rounded"></div>
-        </div>
+      <div className={styles.page}>
+        <div className="skeleton" style={{ height: 32, width: 200 }} />
+        <div className="skeleton" style={{ height: 400, marginTop: 16 }} />
       </div>
     );
   }
 
   if (boardError || !board) {
     return (
-      <div className="px-4 py-6 sm:px-0">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-6">
-          <h2 className="text-lg font-semibold text-red-900 mb-2">Board Not Found</h2>
-          <p className="text-red-700 mb-4">The board you're looking for doesn't exist.</p>
-          <button
-            onClick={() => navigate('/boards')}
-            className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
-          >
+      <div className={styles.page}>
+        <div className="alert alert-error">
+          Board not found.{' '}
+          <button className="btn btn-ghost" onClick={() => navigate('/boards')}>
             Back to Boards
           </button>
         </div>
@@ -105,72 +98,69 @@ export default function BoardDetail() {
   }
 
   return (
-    <div className="flex flex-col h-full px-4 py-6 sm:px-0">
-      {/* Board Header */}
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => navigate('/boards')}
-              className="text-gray-400 hover:text-gray-600 transition-colors"
-              aria-label="Back to boards"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <h1 className="text-2xl font-bold text-gray-900">{board.name}</h1>
-            {board.color && (
-              <span
-                className="w-4 h-4 rounded-full"
-                style={{ backgroundColor: board.color }}
-              />
+    <div className={styles.page}>
+      <div className={styles.header}>
+        <div className={styles.headerLeft}>
+          <button
+            className={styles.backBtn}
+            onClick={() => navigate('/boards')}
+            aria-label="Back"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path fillRule="evenodd" d="M9.78 12.78a.75.75 0 0 1-1.06 0L4.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 1 1 1.06 1.06L6.06 8l3.72 3.72a.75.75 0 0 1 0 1.06Z" />
+            </svg>
+          </button>
+          <div>
+            <div className={styles.titleRow}>
+              <h1 className={styles.boardTitle}>{board.name}</h1>
+              {board.color && (
+                <span
+                  className={styles.dot}
+                  style={{ background: board.color }}
+                />
+              )}
+              <span className={styles.prCount}>
+                {pullRequests.length} {pullRequests.length === 1 ? 'PR' : 'PRs'}
+              </span>
+            </div>
+            {board.description && (
+              <p className={styles.boardDesc}>{board.description}</p>
             )}
           </div>
-          {board.description && (
-            <p className="text-gray-600 mt-1 ml-9">{board.description}</p>
-          )}
         </div>
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-gray-600">
-            {pullRequests.length} {pullRequests.length === 1 ? 'PR' : 'PRs'}
-          </span>
+        <div className={styles.actions}>
           <button
+            className="btn btn-primary"
             onClick={() => setShowAddPRModal(true)}
-            className="px-3 py-2 text-sm font-medium text-white bg-blue-600 border border-blue-600 rounded-lg hover:bg-blue-700 flex items-center gap-2"
-            aria-label="Add PR"
           >
-            <PlusIcon className="w-4 h-4" />
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z" />
+            </svg>
             Add PR
           </button>
           <button
+            className="btn btn-outline"
             onClick={() => setShowEditModal(true)}
-            className="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
-            aria-label="Edit board"
           >
-            <PencilIcon className="w-4 h-4" />
             Edit
           </button>
           <button
+            className="btn btn-outline"
             onClick={() => setShowDeleteDialog(true)}
-            className="px-3 py-2 text-sm font-medium text-red-700 bg-white border border-red-300 rounded-lg hover:bg-red-50 flex items-center gap-2"
-            aria-label="Delete board"
+            style={{ color: '#f85149', borderColor: 'rgba(248,81,73,0.4)' }}
           >
-            <TrashIcon className="w-4 h-4" />
             Delete
           </button>
         </div>
       </div>
 
-      {/* Kanban Board */}
-      <div className="flex-1 overflow-hidden">
+      <div className={styles.kanbanWrapper}>
         <KanbanBoard
           pullRequests={pullRequests}
           onUpdatePRStatus={handleUpdatePRStatus}
         />
       </div>
 
-      {/* Modals */}
       {showEditModal && (
         <EditBoardModal
           isOpen={showEditModal}
@@ -191,4 +181,3 @@ export default function BoardDetail() {
     </div>
   );
 }
-

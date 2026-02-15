@@ -23,12 +23,7 @@ export function SortablePRCard({ pr }: SortablePRCardProps) {
   };
 
   return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      {...attributes}
-      {...listeners}
-    >
+    <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
       <PRCard pr={pr} isDragging={isDragging} />
     </div>
   );

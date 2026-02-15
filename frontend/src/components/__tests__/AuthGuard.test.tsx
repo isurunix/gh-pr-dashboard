@@ -81,7 +81,7 @@ describe('AuthGuard', () => {
       clearError: vi.fn(),
     });
 
-    render(
+    const { container } = render(
       <MemoryRouter initialEntries={['/dashboard']}>
         <Routes>
           <Route element={<AuthGuard />}>
@@ -91,7 +91,7 @@ describe('AuthGuard', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText('Loading...')).toBeInTheDocument();
+    expect(container.querySelector('.spinner')).toBeInTheDocument();
     expect(screen.queryByText('Protected Content')).not.toBeInTheDocument();
   });
 });

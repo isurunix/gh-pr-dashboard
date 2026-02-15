@@ -1,5 +1,18 @@
-import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import type { StatusCount } from '../../types';
+import styles from './MetricsChart.module.scss';
 
 interface MetricsChartProps {
   data: StatusCount[];
@@ -7,71 +20,88 @@ interface MetricsChartProps {
   title?: string;
 }
 
-const COLORS = {
-  TODO: '#3b82f6', // blue
-  IN_PROGRESS: '#f59e0b', // yellow
-  IN_REVIEW: '#8b5cf6', // purple
-  DONE: '#10b981', // green
+const COLORS: Record<string, string> = {
+  TODO: '#8b949e',
+  IN_PROGRESS: '#58a6ff',
+  IN_REVIEW: '#d29922',
+  DONE: '#3fb950',
 };
 
-const STATUS_LABELS = {
+const STATUS_LABELS: Record<string, string> = {
   TODO: 'To Do',
   IN_PROGRESS: 'In Progress',
   IN_REVIEW: 'In Review',
   DONE: 'Done',
 };
 
+const tooltipStyle = {
+  backgroundColor: '#161b22',
+  border: '1px solid #30363d',
+  borderRadius: 6,
+  fontSize: 13,
+  color: '#e6edf3',
+};
+
 export function MetricsChart({ data, type = 'bar', title }: MetricsChartProps) {
   const chartData = data.map((item) => ({
-    name: STATUS_LABELS[item.status as keyof typeof STATUS_LABELS] || item.status,
+    name: STATUS_LABELS[item.status] || item.status,
     count: item.count,
     status: item.status,
   }));
 
-  if (type === 'pie') {
-    return (
-      <div className="bg-white rounded-lg shadow p-6">
-        {title && <h3 className="text-lg font-semibold text-gray-900 mb-4">{title}</h3>}
-        <ResponsiveContainer width="100%" height={300}>
+  return (
+    <div className={styles.card}>
+      {title && <h3 className={styles.title}>{title}</h3>}
+      <ResponsiveContainer width="100%" height={240}>
+        {type === 'pie' ? (
           <PieChart>
             <Pie
               data={chartData}
               cx="50%"
               cy="50%"
-              labelLine={true}
               outerRadius={80}
-              fill="#8884d8"
               dataKey="count"
               label
+              stroke="#0d1117"
+              strokeWidth={2}
             >
               {chartData.map((entry) => (
-                <Cell key={`cell-${entry.status}`} fill={COLORS[entry.status as keyof typeof COLORS]} />
+                <Cell
+                  key={entry.status}
+                  fill={COLORS[entry.status] || '#8b949e'}
+                />
               ))}
             </Pie>
-            <Tooltip />
-            <Legend />
+            <Tooltip contentStyle={tooltipStyle} />
+            <Legend
+              wrapperStyle={{ fontSize: 12, color: '#8b949e' }}
+            />
           </PieChart>
-        </ResponsiveContainer>
-      </div>
-    );
-  }
-
-  return (
-    <div className="bg-white rounded-lg shadow p-6">
-      {title && <h3 className="text-lg font-semibold text-gray-900 mb-4">{title}</h3>}
-      <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={chartData}>
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="name" />
-          <YAxis />
-          <Tooltip />
-          <Legend />
-          <Bar dataKey="count" fill="#3b82f6">
-            {chartData.map((entry) => (
-              <Cell key={`cell-${entry.status}`} fill={COLORS[entry.status as keyof typeof COLORS]} />
-            ))}
-          </Bar>
-        </BarChart>
+        ) : (
+          <BarChart data={chartData}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#21262d" />
+            <XAxis
+              dataKey="name"
+              tick={{ fontSize: 12, fill: '#8b949e' }}
+              axisLine={{ stroke: '#30363d' }}
+              tickLine={false}
+            />
+            <YAxis
+              tick={{ fontSize: 12, fill: '#8b949e' }}
+              axisLine={{ stroke: '#30363d' }}
+              tickLine={false}
+            />
+            <Tooltip contentStyle={tooltipStyle} />
+            <Bar dataKey="count" radius={[4, 4, 0, 0]}>
+              {chartData.map((entry) => (
+                <Cell
+                  key={entry.status}
+                  fill={COLORS[entry.status] || '#8b949e'}
+                />
+              ))}
+            </Bar>
+          </BarChart>
+        )}
       </ResponsiveContainer>
     </div>
   );

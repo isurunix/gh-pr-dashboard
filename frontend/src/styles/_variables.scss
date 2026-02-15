@@ -1,0 +1,97 @@
+// ── Color Palette ────────────────────────────────────────
+// Dark, dev-friendly palette inspired by GitHub's dark theme
+
+// Backgrounds
+$bg-primary: #0d1117;
+$bg-secondary: #161b22;
+$bg-tertiary: #21262d;
+$bg-overlay: rgba(0, 0, 0, 0.6);
+
+// Borders
+$border-default: #30363d;
+$border-muted: #21262d;
+$border-accent: #58a6ff;
+
+// Text
+$text-primary: #e6edf3;
+$text-secondary: #8b949e;
+$text-muted: #6e7681;
+$text-link: #58a6ff;
+$text-on-accent: #ffffff;
+
+// Accent
+$accent-blue: #58a6ff;
+$accent-blue-hover: #79c0ff;
+$accent-green: #3fb950;
+$accent-green-hover: #56d364;
+$accent-yellow: #d29922;
+$accent-yellow-hover: #e3b341;
+$accent-red: #f85149;
+$accent-red-hover: #ff7b72;
+$accent-purple: #bc8cff;
+
+// Status colors (kanban)
+$status-todo: #8b949e;
+$status-in-progress: #58a6ff;
+$status-in-review: #d29922;
+$status-done: #3fb950;
+
+// Board colors
+$board-gray: #8b949e;
+$board-blue: #58a6ff;
+$board-green: #3fb950;
+$board-yellow: #d29922;
+$board-red: #f85149;
+$board-purple: #bc8cff;
+
+// ── Typography ──────────────────────────────────────────
+$font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans',
+  Helvetica, Arial, sans-serif;
+$font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
+  'Liberation Mono', monospace;
+
+$font-xs: 0.75rem;    // 12px
+$font-sm: 0.8125rem;  // 13px
+$font-base: 0.875rem; // 14px
+$font-md: 1rem;       // 16px
+$font-lg: 1.25rem;    // 20px
+$font-xl: 1.5rem;     // 24px
+
+$line-height: 1.5;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// ── Spacing ─────────────────────────────────────────────
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+$space-8: 32px;
+$space-10: 40px;
+$space-12: 48px;
+
+// ── Borders & Radius ────────────────────────────────────
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+$radius-xl: 12px;
+$radius-full: 9999px;
+
+// ── Shadows ─────────────────────────────────────────────
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+$shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+// ── Layout ──────────────────────────────────────────────
+$navbar-height: 48px;
+$sidebar-width: 240px;
+$max-content-width: 1200px;
+$kanban-column-width: 300px;
+
+// ── Transitions ─────────────────────────────────────────
+$transition-fast: 120ms ease;
+$transition-default: 200ms ease;

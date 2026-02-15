@@ -68,11 +68,10 @@ describe('MetricsChart', () => {
     expect(screen.getByTestId('responsive-container')).toBeInTheDocument();
   });
 
-  it('renders tooltip and legend for bar chart', () => {
+  it('renders tooltip for bar chart', () => {
     render(<MetricsChart data={mockData} type="bar" />);
     
     expect(screen.getByTestId('tooltip')).toBeInTheDocument();
-    expect(screen.getByTestId('legend')).toBeInTheDocument();
   });
 
   it('renders tooltip and legend for pie chart', () => {

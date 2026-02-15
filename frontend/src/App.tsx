@@ -5,7 +5,6 @@ import AuthGuard from './components/AuthGuard';
 import Layout from './components/Layout';
 import { useAuthStore } from './store/authStore';
 
-// Lazy-load page components for code splitting
 const Login = lazy(() => import('./pages/Login'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const BoardList = lazy(() => import('./pages/BoardList'));
@@ -14,8 +13,8 @@ const Settings = lazy(() => import('./pages/Settings'));
 
 function LoadingFallback() {
   return (
-    <div className="flex items-center justify-center min-h-screen">
-      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+    <div className="center-page">
+      <div className="spinner spinner--lg" />
     </div>
   );
 }
@@ -24,7 +23,6 @@ function App() {
   const { validateToken } = useAuthStore();
 
   useEffect(() => {
-    // Validate token on app start
     validateToken();
   }, [validateToken]);
 
@@ -35,22 +33,18 @@ function App() {
         toastOptions={{
           duration: 3000,
           style: {
-            background: '#363636',
-            color: '#fff',
+            background: '#161b22',
+            color: '#e6edf3',
+            border: '1px solid #30363d',
+            fontSize: '13px',
           },
           success: {
             duration: 3000,
-            iconTheme: {
-              primary: '#10b981',
-              secondary: '#fff',
-            },
+            iconTheme: { primary: '#3fb950', secondary: '#fff' },
           },
           error: {
             duration: 4000,
-            iconTheme: {
-              primary: '#ef4444',
-              secondary: '#fff',
-            },
+            iconTheme: { primary: '#f85149', secondary: '#fff' },
           },
         }}
       />
@@ -58,7 +52,6 @@ function App() {
         <Suspense fallback={<LoadingFallback />}>
           <Routes>
             <Route path="/login" element={<Login />} />
-            
             <Route element={<AuthGuard />}>
               <Route element={<Layout />}>
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />
@@ -68,7 +61,6 @@ function App() {
                 <Route path="/settings" element={<Settings />} />
               </Route>
             </Route>
-
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>
         </Suspense>

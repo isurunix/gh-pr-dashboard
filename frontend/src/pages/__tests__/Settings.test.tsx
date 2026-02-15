@@ -43,7 +43,7 @@ describe('Settings', () => {
     renderSettings();
 
     expect(screen.getByText('Settings')).toBeInTheDocument();
-    expect(screen.getByText('GitHub Personal Access Token')).toBeInTheDocument();
+    expect(screen.getByText('GitHub Token')).toBeInTheDocument();
     expect(screen.getByText('Data Management')).toBeInTheDocument();
     expect(screen.getByText('About')).toBeInTheDocument();
   });
@@ -64,43 +64,44 @@ describe('Settings', () => {
   it('has update token button', () => {
     renderSettings();
 
-    expect(screen.getByText('Update Token')).toBeInTheDocument();
+    expect(screen.getByText('Update')).toBeInTheDocument();
   });
 
   it('has clear token button', () => {
     renderSettings();
 
-    expect(screen.getByText('Clear Token')).toBeInTheDocument();
+    expect(screen.getByText('Clear Token & Logout')).toBeInTheDocument();
   });
 
   it('has export button', () => {
     renderSettings();
 
-    expect(screen.getByText('Export All Boards')).toBeInTheDocument();
+    expect(screen.getByText('Export All')).toBeInTheDocument();
   });
 
   it('has import button', () => {
     renderSettings();
 
-    expect(screen.getByRole('button', { name: 'Import Boards' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Import' })).toBeInTheDocument();
   });
 
   it('displays app version', () => {
     renderSettings();
 
-    expect(screen.getByText('Version:')).toBeInTheDocument();
+    expect(screen.getByText('Version')).toBeInTheDocument();
     expect(screen.getByText('1.0.0')).toBeInTheDocument();
   });
 
-  it('displays backend API info', () => {
+  it('displays API rate limit info', () => {
     renderSettings();
 
-    expect(screen.getByText('Backend API:')).toBeInTheDocument();
+    expect(screen.getByText('API Rate Limit')).toBeInTheDocument();
   });
 
-  it('shows GitHub API info section', () => {
+  it('shows authenticated limit', () => {
     renderSettings();
 
-    expect(screen.getByText('GitHub API Rate Limit')).toBeInTheDocument();
+    expect(screen.getByText('Authenticated limit')).toBeInTheDocument();
+    expect(screen.getByText('5,000 req/hour')).toBeInTheDocument();
   });
 });

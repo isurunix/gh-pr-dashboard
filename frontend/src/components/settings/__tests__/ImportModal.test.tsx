@@ -82,7 +82,7 @@ describe('ImportModal', () => {
     const { container } = renderImportModal();
 
     // Modal should have overlay/backdrop
-    const overlay = container.querySelector('.fixed.inset-0');
+    const overlay = container.querySelector('.modal-overlay');
     expect(overlay).toBeInTheDocument();
   });
 });
